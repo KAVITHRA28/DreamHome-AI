@@ -1,0 +1,530 @@
+[
+  {
+    "id": "proj_1793720929529_fd184f",
+    "userId": "usr_1793719327057_e60a3c00",
+    "name": "30x40 Contemporary Duplex — Bengaluru",
+    "plotWidth": 30,
+    "plotLength": 40,
+    "landArea": 1200,
+    "houseType": "3BHK",
+    "floors": 2,
+    "city": "bengaluru",
+    "grade": "standard",
+    "estimatedCostLakhs": 39.1,
+    "status": "completed",
+    "state": {
+      "id": "proj_demo_1",
+      "name": "30x40 Contemporary Duplex — Bengaluru",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 30,
+        "depth": 40,
+        "facing": "East",
+        "roadWidth": 30,
+        "setbacks": {
+          "front": 3.5,
+          "rear": 2.5,
+          "left": 2.5,
+          "right": 2.5,
+          "isCustom": false
+        }
+      },
+      "house": {
+        "floors": 2,
+        "adults": 2,
+        "children": 1,
+        "seniors": 0,
+        "livingStyle": "duplex"
+      },
+      "rooms": {
+        "bhk": "3BHK",
+        "hasPooja": true,
+        "hasStudy": true,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": false,
+        "vastuPriority": "moderate"
+      },
+      "parking": {
+        "carCount": 1,
+        "carType": "compact_suv",
+        "bikeCount": 2,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "bengaluru",
+        "grade": "standard"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 1200,
+        "buildableFootprintPerFloorSqFt": 850,
+        "totalBuildableAreaSqFt": 1700,
+        "requestedRoomAreaSqFt": 1400,
+        "areaDeltaSqFt": 300,
+        "utilizationPct": 82,
+        "warnings": [],
+        "suggestions": []
+      },
+      "lastSavedAt": "2026-11-01T15:48:49.527Z"
+    },
+    "createdAt": "2026-11-03T15:48:49.529Z",
+    "updatedAt": "2026-11-03T15:48:49.529Z"
+  },
+  {
+    "id": "proj_1793720929532_0f8ccb",
+    "userId": "usr_1793719327057_e60a3c00",
+    "name": "40x60 Vastu Villa — Whitefield Estate",
+    "plotWidth": 40,
+    "plotLength": 60,
+    "landArea": 2400,
+    "houseType": "4BHK",
+    "floors": 3,
+    "city": "bengaluru",
+    "grade": "standard",
+    "estimatedCostLakhs": 117.3,
+    "status": "completed",
+    "state": {
+      "id": "proj_demo_2",
+      "name": "40x60 Vastu Villa — Whitefield Estate",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 40,
+        "depth": 60,
+        "facing": "North",
+        "roadWidth": 30,
+        "setbacks": {
+          "front": 5,
+          "rear": 3.5,
+          "left": 3.5,
+          "right": 3.5,
+          "isCustom": false
+        }
+      },
+      "house": {
+        "floors": 3,
+        "adults": 2,
+        "children": 1,
+        "seniors": 0,
+        "livingStyle": "duplex"
+      },
+      "rooms": {
+        "bhk": "4BHK",
+        "hasPooja": true,
+        "hasStudy": true,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": false,
+        "vastuPriority": "moderate"
+      },
+      "parking": {
+        "carCount": 1,
+        "carType": "compact_suv",
+        "bikeCount": 2,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "bengaluru",
+        "grade": "standard"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 2400,
+        "buildableFootprintPerFloorSqFt": 1700,
+        "totalBuildableAreaSqFt": 5100,
+        "requestedRoomAreaSqFt": 1730,
+        "areaDeltaSqFt": 3370,
+        "utilizationPct": 34,
+        "warnings": [],
+        "suggestions": [
+          "Generous plot space available! You have room for larger balconies, private garden sit-outs, or an extra guest suite."
+        ]
+      },
+      "lastSavedAt": "2026-10-29T15:48:49.527Z"
+    },
+    "createdAt": "2026-11-03T15:48:49.532Z",
+    "updatedAt": "2026-11-03T15:48:49.532Z"
+  },
+  {
+    "id": "proj_1793720929535_8478a5",
+    "userId": "usr_1793719327057_e60a3c00",
+    "name": "25x40 Smart Rental Duplex — Electronic City",
+    "plotWidth": 25,
+    "plotLength": 40,
+    "landArea": 1000,
+    "houseType": "2BHK",
+    "floors": 2,
+    "city": "bengaluru",
+    "grade": "standard",
+    "estimatedCostLakhs": 32.8,
+    "status": "saved",
+    "state": {
+      "id": "proj_demo_3",
+      "name": "25x40 Smart Rental Duplex — Electronic City",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 25,
+        "depth": 40,
+        "facing": "West",
+        "roadWidth": 30,
+        "setbacks": {
+          "front": 3.5,
+          "rear": 2.5,
+          "left": 2,
+          "right": 2,
+          "isCustom": false
+        }
+      },
+      "house": {
+        "floors": 2,
+        "adults": 2,
+        "children": 1,
+        "seniors": 0,
+        "livingStyle": "duplex"
+      },
+      "rooms": {
+        "bhk": "2BHK",
+        "hasPooja": true,
+        "hasStudy": true,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": false,
+        "vastuPriority": "moderate"
+      },
+      "parking": {
+        "carCount": 1,
+        "carType": "compact_suv",
+        "bikeCount": 2,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "bengaluru",
+        "grade": "standard"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 1000,
+        "buildableFootprintPerFloorSqFt": 714,
+        "totalBuildableAreaSqFt": 1428,
+        "requestedRoomAreaSqFt": 1080,
+        "areaDeltaSqFt": 348,
+        "utilizationPct": 76,
+        "warnings": [],
+        "suggestions": []
+      },
+      "lastSavedAt": "2026-11-03T03:48:49.527Z"
+    },
+    "createdAt": "2026-11-03T15:48:49.535Z",
+    "updatedAt": "2026-11-03T15:48:49.535Z"
+  },
+  {
+    "id": "proj_1793721150498_7e407b",
+    "userId": "usr_1793719520550_03809415",
+    "name": "40′×50′ 3BHK East-Facing Home",
+    "plotWidth": 40,
+    "plotLength": 50,
+    "landArea": 2000,
+    "houseType": "3BHK",
+    "floors": 3,
+    "city": "hyderabad",
+    "grade": "standard",
+    "estimatedCostLakhs": 106.3,
+    "status": "saved",
+    "state": {
+      "id": "proj_default",
+      "name": "40′×50′ 3BHK East-Facing Home",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 40,
+        "depth": 50,
+        "facing": "East",
+        "roadWidth": 30,
+        "setbacks": {
+          "front": 3.5,
+          "rear": 2.5,
+          "left": 2.5,
+          "right": 2.5,
+          "isCustom": false
+        }
+      },
+      "house": {
+        "floors": 3,
+        "adults": 3,
+        "children": 1,
+        "seniors": 0,
+        "livingStyle": "joint_family"
+      },
+      "rooms": {
+        "bhk": "3BHK",
+        "hasPooja": true,
+        "hasStudy": true,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": false,
+        "vastuPriority": "moderate"
+      },
+      "parking": {
+        "carCount": 1,
+        "carType": "compact_suv",
+        "bikeCount": 2,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "hyderabad",
+        "grade": "standard"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 2000,
+        "buildableFootprintPerFloorSqFt": 1540,
+        "totalBuildableAreaSqFt": 4620,
+        "requestedRoomAreaSqFt": 1400,
+        "areaDeltaSqFt": 3220,
+        "utilizationPct": 30,
+        "warnings": [],
+        "suggestions": [
+          "Generous plot space available! You have room for larger balconies, private garden sit-outs, or an extra guest suite."
+        ]
+      },
+      "lastSavedAt": "2026-11-03T15:52:30.396Z"
+    },
+    "createdAt": "2026-11-03T15:52:30.498Z",
+    "updatedAt": "2026-11-03T15:52:30.498Z"
+  },
+  {
+    "id": "proj_1793724937094_292a96",
+    "userId": "usr_1793719520550_03809415",
+    "name": "34′×59′ 3BHK East-Facing Home",
+    "plotWidth": 34,
+    "plotLength": 59,
+    "landArea": 2006,
+    "houseType": "3BHK",
+    "floors": 1,
+    "city": "hyderabad",
+    "grade": "standard",
+    "estimatedCostLakhs": 35.4,
+    "status": "saved",
+    "state": {
+      "id": "proj_default",
+      "name": "34′×59′ 3BHK East-Facing Home",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 34,
+        "depth": 59,
+        "facing": "East",
+        "roadWidth": 20,
+        "setbacks": {
+          "front": 3.5,
+          "rear": 2.5,
+          "left": 2.5,
+          "right": 2.5,
+          "isCustom": false
+        }
+      },
+      "house": {
+        "floors": 1,
+        "adults": 2,
+        "children": 1,
+        "seniors": 1,
+        "livingStyle": "joint_family"
+      },
+      "rooms": {
+        "bhk": "3BHK",
+        "hasPooja": true,
+        "hasStudy": true,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": true,
+        "vastuPriority": "moderate"
+      },
+      "parking": {
+        "carCount": 2,
+        "carType": "full_suv",
+        "bikeCount": 2,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "hyderabad",
+        "grade": "standard"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 2006,
+        "buildableFootprintPerFloorSqFt": 1537,
+        "totalBuildableAreaSqFt": 1537,
+        "requestedRoomAreaSqFt": 1440,
+        "areaDeltaSqFt": 97,
+        "utilizationPct": 94,
+        "warnings": [],
+        "suggestions": [
+          "High space efficiency (94%). Rooms will be cozy and compact."
+        ]
+      },
+      "lastSavedAt": "2026-11-03T16:55:36.772Z"
+    },
+    "createdAt": "2026-11-03T16:55:37.094Z",
+    "updatedAt": "2026-11-03T16:55:37.094Z"
+  },
+  {
+    "id": "proj_1793725202881_68ac7a",
+    "userId": "usr_1793719520550_03809415",
+    "name": "34′×59′ 3BHK East-Facing Home",
+    "plotWidth": 34,
+    "plotLength": 59,
+    "landArea": 2006,
+    "houseType": "4BHK",
+    "floors": 3,
+    "city": "chennai",
+    "grade": "standard",
+    "estimatedCostLakhs": 106.1,
+    "status": "saved",
+    "state": {
+      "id": "proj_default",
+      "name": "34′×59′ 3BHK East-Facing Home",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 34,
+        "depth": 59,
+        "facing": "West",
+        "roadWidth": 30,
+        "setbacks": {
+          "front": 3.5,
+          "rear": 2.5,
+          "left": 2.5,
+          "right": 2.5,
+          "isCustom": false
+        }
+      },
+      "house": {
+        "floors": 3,
+        "adults": 4,
+        "children": 3,
+        "seniors": 2,
+        "livingStyle": "duplex"
+      },
+      "rooms": {
+        "bhk": "4BHK",
+        "hasPooja": true,
+        "hasStudy": false,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": false,
+        "vastuPriority": "flexible"
+      },
+      "parking": {
+        "carCount": 2,
+        "carType": "full_suv",
+        "bikeCount": 3,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "chennai",
+        "grade": "standard"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 2006,
+        "buildableFootprintPerFloorSqFt": 1537,
+        "totalBuildableAreaSqFt": 4611,
+        "requestedRoomAreaSqFt": 1640,
+        "areaDeltaSqFt": 2971,
+        "utilizationPct": 36,
+        "warnings": [],
+        "suggestions": [
+          "Generous plot space available! You have room for larger balconies, private garden sit-outs, or an extra guest suite."
+        ]
+      },
+      "lastSavedAt": "2026-11-03T17:00:02.685Z"
+    },
+    "createdAt": "2026-11-03T17:00:02.882Z",
+    "updatedAt": "2026-11-03T17:00:02.883Z"
+  },
+  {
+    "id": "proj_1793725883962_d1c45c",
+    "userId": "usr_1793719520550_03809415",
+    "name": "46′×43′ 3BHK East-Facing Home",
+    "plotWidth": 46,
+    "plotLength": 43,
+    "landArea": 1978,
+    "houseType": "3BHK",
+    "floors": 1,
+    "city": "mumbai",
+    "grade": "premium",
+    "estimatedCostLakhs": 41.7,
+    "status": "saved",
+    "state": {
+      "id": "proj_default",
+      "name": "46′×43′ 3BHK East-Facing Home",
+      "currentStep": 5,
+      "unit": "imperial",
+      "plot": {
+        "width": 46,
+        "depth": 43,
+        "facing": "East",
+        "roadWidth": 20,
+        "setbacks": {
+          "front": 3.5,
+          "rear": 1.5,
+          "left": 4.5,
+          "right": 3,
+          "isCustom": true
+        }
+      },
+      "house": {
+        "floors": 1,
+        "adults": 4,
+        "children": 2,
+        "seniors": 2,
+        "livingStyle": "rental_upper"
+      },
+      "rooms": {
+        "bhk": "3BHK",
+        "hasPooja": true,
+        "hasStudy": true,
+        "hasUtility": true,
+        "hasBalcony": true,
+        "hasStore": true,
+        "vastuPriority": "moderate"
+      },
+      "parking": {
+        "carCount": 2,
+        "carType": "full_suv",
+        "bikeCount": 1,
+        "evCharging": true,
+        "parkingType": "open_porch"
+      },
+      "construction": {
+        "city": "mumbai",
+        "grade": "premium"
+      },
+      "feasibility": {
+        "isFeasible": true,
+        "plotAreaSqFt": 1978,
+        "buildableFootprintPerFloorSqFt": 1463,
+        "totalBuildableAreaSqFt": 1463,
+        "requestedRoomAreaSqFt": 1440,
+        "areaDeltaSqFt": 23,
+        "utilizationPct": 98,
+        "warnings": [],
+        "suggestions": [
+          "High space efficiency (98%). Rooms will be cozy and compact."
+        ]
+      },
+      "lastSavedAt": "2026-11-03T17:11:23.703Z"
+    },
+    "createdAt": "2026-11-03T17:11:23.962Z",
+    "updatedAt": "2026-11-03T17:11:23.962Z"
+  }
+]

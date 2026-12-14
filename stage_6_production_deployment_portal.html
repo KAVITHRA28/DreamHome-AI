@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome AI — Stage 6: Contractor Bidding Marketplace, Escrow Milestones & BIM CAD Export</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-500: #6366f1;
+      --primary-600: #4f46e5;
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --slate-950: #030712;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --sky-400: #38bdf8;
+      --rose-400: #f87171;
+      --purple-400: #c084fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--slate-950);
+      color: var(--slate-50);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Sticky Header */
+    .top-header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--slate-800);
+      padding: 0.75rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .stage-badge {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.5);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 38px;
+      padding: 0.45rem 1rem;
+      font-size: 0.8125rem;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary-600); color: white; }
+    .btn-primary:hover { background: var(--primary-500); }
+    .btn-accent { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: white; font-weight: 800; }
+    .btn-secondary { background: var(--slate-800); color: var(--slate-200); border-color: var(--slate-700); }
+    .btn-secondary:hover { background: var(--slate-700); color: white; }
+
+    /* Module Tabs */
+    .module-tabs {
+      background: var(--slate-900);
+      border-bottom: 1px solid var(--slate-800);
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.5rem 1.75rem;
+      overflow-x: auto;
+    }
+    .module-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--slate-400);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .module-tab-btn:hover { background: var(--slate-800); color: white; }
+    .module-tab-btn.active {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: #06b6d4;
+      color: #38bdf8;
+    }
+
+    /* Main Container */
+    .app-viewport {
+      flex: 1;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 3rem 1.75rem;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .view-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bidding Cards Grid */
+    .bid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 1024px) {
+      .bid-grid { grid-template-columns: 1fr; }
+    }
+
+    .bid-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--slate-800);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .bid-card.recommended {
+      border-color: #3b82f6;
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Milestone Timeline */
+    .timeline-wrap {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .milestone-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--slate-800);
+    }
+    .milestone-step:last-child { border-bottom: none; }
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--slate-800);
+      border: 2px solid var(--slate-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: white;
+      shrink-0: 0;
+    }
+    .step-badge.completed {
+      background: var(--emerald-500);
+      border-color: var(--emerald-400);
+      color: #030712;
+    }
+    .step-badge.active {
+      background: var(--primary-600);
+      border-color: var(--primary-400);
+      color: white;
+    }
+
+    /* Day / Night Mode 3D Box */
+    .day-night-stage {
+      background: radial-gradient(circle at 50% 30%, #0c1838 0%, #030712 80%);
+      border: 1px solid var(--slate-800);
+      border-radius: 20px;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 2rem;
+      transition: all 0.4s ease;
+    }
+    .day-night-stage.night {
+      background: radial-gradient(circle at 50% 20%, #080d1e 0%, #010307 85%);
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.9);
+    }
+
+    .light-switch-hud {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--slate-700);
+      border-radius: 10px;
+      padding: 0.35rem 0.5rem;
+    }
+
+    /* Print styles */
+    @media print {
+      body { background: white !important; color: black !important; }
+      .top-header, .module-tabs, .btn, .light-switch-hud { display: none !important; }
+      .app-viewport { padding: 0 !important; }
+      .view-panel { display: block !important; margin-bottom: 2rem !important; }
+      .bid-card, .timeline-wrap { background: white !important; border: 1px solid #ccc !important; color: black !important; }
+      text { fill: black !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <div class="stage-badge">STAGE 6</div>
+      <div class="brand-title">
+        <span>DreamHome AI</span>
+        <span style="font-size: 0.8125rem; font-weight: normal; color: var(--slate-400);">Contractor Bidding & Escrow Management</span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="stage_1_wireframe_prototype.html" class="btn btn-secondary">Stage 1</a>
+      <a href="stage_2_architecture_engine.html" class="btn btn-secondary">Stage 2</a>
+      <a href="stage_3_customizer_and_3d_studio.html" class="btn btn-secondary">Stage 3</a>
+      <a href="stage_4_master_studio_and_walkthrough.html" class="btn btn-secondary">Stage 4</a>
+      <a href="stage_5_production_suite.html" class="btn btn-secondary">Stage 5</a>
+      <button class="btn btn-accent" onclick="window.print()">
+        <span>📄 Export BIM & Tender Handover</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Module Tabs -->
+  <nav class="module-tabs">
+    <button class="module-tab-btn active" onclick="switchStage6Tab('tab-bids')">
+      🤝 1. Verified Contractor Bids & Tender Comparison
+    </button>
+    <button class="module-tab-btn" onclick="switchStage6Tab('tab-escrow')">
+      🔒 2. Milestone Escrow Payment Schedule
+    </button>
+    <button class="module-tab-btn" onclick="switchStage6Tab('tab-night')">
+      🌙 3. Architectural Day vs. Night Up-Lighting
+    </button>
+    <button class="module-tab-btn" onclick="switchStage6Tab('tab-cad')">
+      💾 4. AutoCAD DXF & Vector BIM Downloads
+    </button>
+  </nav>
+
+  <!-- Main Viewport -->
+  <main class="app-viewport">
+
+    <!-- TAB 1: VERIFIED CONTRACTOR BIDS -->
+    <section id="tab-bids" class="view-panel active">
+      <div style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: white;">Verified Metro Contractor Bids (1,760 sq ft Duplex)</h2>
+        <p style="font-size: 0.8125rem; color: var(--slate-400);">
+          Pre-vetted against Q4 2026 material price benchmarks. All contractors carry active civil licenses and zero legal disputes.
+        </p>
+      </div>
+
+      <div class="bid-grid">
+
+        <!-- Bidder A -->
+        <div class="bid-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.75rem; color: var(--emerald-400); font-weight: 700;">★ 4.8 RATING (32 HOMES)</span>
+            <span style="font-size: 0.75rem; color: var(--slate-400);">Grade-A Civil</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: white;">Prestige Urban Builders</h3>
+          <div style="font-size: 1.75rem; font-weight: 800; color: #38bdf8; font-family: 'JetBrains Mono'; margin: 0.5rem 0;">
+            ₹37.8 Lakhs
+          </div>
+          <div style="font-size: 0.75rem; color: var(--slate-300); margin-bottom: 1rem;">
+            Rate: <strong>₹2,150 / sq ft</strong> (Turnkey Material + Labour)
+          </div>
+
+          <ul style="font-size: 0.75rem; color: var(--slate-300); line-height: 1.8; padding-left: 1.1rem; margin-bottom: 1.25rem;">
+            <li>Steel: Tata Tiscon Fe550D / Cement: Ultratech 53</li>
+            <li>Timeline: <strong>9 Months Guaranteed</strong></li>
+            <li>5% Defect liability retention warranty</li>
+          </ul>
+
+          <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Prestige Urban tender document downloaded!')">
+            View Itemized BOQ Quote
+          </button>
+        </div>
+
+        <!-- Bidder B (Recommended) -->
+        <div class="bid-card recommended">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.75rem; color: #38bdf8; font-weight: 700;">BEST VALUE • RECOMMENDED</span>
+            <span style="font-size: 0.75rem; color: var(--slate-400);">Turnkey Elite</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: white;">BrickStone Infra Tech</h3>
+          <div style="font-size: 1.75rem; font-weight: 800; color: #34d399; font-family: 'JetBrains Mono'; margin: 0.5rem 0;">
+            ₹38.7 Lakhs
+          </div>
+          <div style="font-size: 0.75rem; color: var(--slate-300); margin-bottom: 1rem;">
+            Rate: <strong>₹2,200 / sq ft</strong> (Standard High-Spec)
+          </div>
+
+          <ul style="font-size: 0.75rem; color: var(--slate-300); line-height: 1.8; padding-left: 1.1rem; margin-bottom: 1.25rem;">
+            <li>Kajaria 4′×2′ glazed vitrified tiles + Teak main door</li>
+            <li>Timeline: <strong>8.5 Months</strong> (with weekly drone report)</li>
+            <li>10-Year structural and terrace waterproofing warranty</li>
+          </ul>
+
+          <button class="btn btn-primary" style="width: 100%;" onclick="alert('BrickStone contract selected! Proceeding to milestone escrow...')">
+            Select & Lock Tender Quote
+          </button>
+        </div>
+
+        <!-- Bidder C -->
+        <div class="bid-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.75rem; color: var(--purple-400); font-weight: 700;">LUXURY BESPOKE</span>
+            <span style="font-size: 0.75rem; color: var(--slate-400);">Architectural Tier</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: white;">Aura Living Spaces</h3>
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--purple-400); font-family: 'JetBrains Mono'; margin: 0.5rem 0;">
+            ₹44.2 Lakhs
+          </div>
+          <div style="font-size: 0.75rem; color: var(--slate-300); margin-bottom: 1rem;">
+            Rate: <strong>₹2,510 / sq ft</strong> (Italian Marble & Teak)
+          </div>
+
+          <ul style="font-size: 0.75rem; color: var(--slate-300); line-height: 1.8; padding-left: 1.1rem; margin-bottom: 1.25rem;">
+            <li>Bespoke fluted elevation with Kohler sanitaryware</li>
+            <li>Timeline: <strong>11 Months</strong></li>
+            <li>Includes smart home home-automation lighting module</li>
+          </ul>
+
+          <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Aura Living premium brochure downloaded!')">
+            View Luxury Specs
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: MILESTONE ESCROW PAYMENT SCHEDULE -->
+    <section id="tab-escrow" class="view-panel">
+      <div class="timeline-wrap">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: white;">Milestone-Based Escrow Release Schedule</h3>
+            <p style="font-size: 0.75rem; color: var(--slate-400);">
+              Funds are released only after civil engineer site verification. Never pay upfront.
+            </p>
+          </div>
+          <div style="text-align: right; font-family: 'JetBrains Mono';">
+            <div style="font-size: 0.75rem; color: var(--slate-400);">Total Protected Escrow:</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #34d399;">₹38,72,000</div>
+          </div>
+        </div>
+
+        <div class="milestone-step">
+          <div class="step-badge completed">1</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <strong style="color: white; font-size: 0.875rem;">Milestone 1: Plinth Beam & Foundation Completed</strong>
+              <span style="font-family: 'JetBrains Mono'; font-weight: 700; color: #38bdf8;">15% (₹5,80,800)</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.2rem;">
+              Site excavation, 4′×4′ footings cast, anti-termite treatment, plinth beam tied with 6-T16 bars.
+            </p>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--emerald-400); font-weight: 700;">✓ PASSED</span>
+        </div>
+
+        <div class="milestone-step">
+          <div class="step-badge active">2</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <strong style="color: white; font-size: 0.875rem;">Milestone 2: Ground Floor RCC Slab Cast</strong>
+              <span style="font-family: 'JetBrains Mono'; font-weight: 700; color: #38bdf8;">20% (₹7,74,400)</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.2rem;">
+              Ground columns poured to 10.5 ft height, 5″ RCC slab cast with M25 mix. 21-day water curing.
+            </p>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--primary-400); font-weight: 700;">IN PROGRESS</span>
+        </div>
+
+        <div class="milestone-step">
+          <div class="step-badge">3</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <strong style="color: white; font-size: 0.875rem;">Milestone 3: First Floor Slab & Roof Cast</strong>
+              <span style="font-family: 'JetBrains Mono'; font-weight: 700; color: #38bdf8;">20% (₹7,74,400)</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.2rem;">
+              Cantilevered balcony poured, first floor roof slab completed, parapet wall constructed.
+            </p>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500);">PENDING</span>
+        </div>
+
+        <div class="milestone-step">
+          <div class="step-badge">4</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <strong style="color: white; font-size: 0.875rem;">Milestone 4: Brick Masonry & Plastering</strong>
+              <span style="font-family: 'JetBrains Mono'; font-weight: 700; color: #38bdf8;">20% (₹7,74,400)</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.2rem;">
+              6″ block walls, internal sponge finish plastering, electrical conduit chiseling completed.
+            </p>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500);">PENDING</span>
+        </div>
+
+        <div class="milestone-step">
+          <div class="step-badge">5</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <strong style="color: white; font-size: 0.875rem;">Milestone 5: Flooring, Doors & Painting</strong>
+              <span style="font-family: 'JetBrains Mono'; font-weight: 700; color: #38bdf8;">20% (₹7,74,400)</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.2rem;">
+              4′×2′ Vitrified tiles laid, teak main door fixed, internal 2 coats Royale paint applied.
+            </p>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500);">PENDING</span>
+        </div>
+
+        <div class="milestone-step">
+          <div class="step-badge">6</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <strong style="color: white; font-size: 0.875rem;">Milestone 6: Handover & Retention Money</strong>
+              <span style="font-family: 'JetBrains Mono'; font-weight: 700; color: #34d399;">5% (₹1,93,600)</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.2rem;">
+              Released 6 months after physical key handover following post-monsoon leak inspection.
+            </p>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500);">RETENTION WARRANTY</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: DAY VS NIGHT LIGHTING 3D -->
+    <section id="tab-night" class="view-panel">
+      <div id="dayNightBox" class="day-night-stage">
+        
+        <div class="light-switch-hud">
+          <button class="btn btn-secondary active" id="btnDay" onclick="setDayNight('day')">☀️ Day Sunlight</button>
+          <button class="btn btn-secondary" id="btnNight" onclick="setDayNight('night')">🌙 Night Warm LEDs</button>
+        </div>
+
+        <!-- Elevation SVG with Night LED Illumination -->
+        <svg viewBox="0 0 580 380" style="width: 100%; max-width: 540px; height: auto;">
+          <defs>
+            <filter id="nightGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+
+          <!-- Pavement Ground -->
+          <polygon points="60,290 520,290 560,350 20,350" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+
+          <!-- Ground Floor Mass -->
+          <rect id="bgGround" x="100" y="190" width="380" height="110" fill="#1e293b" stroke="#475569" stroke-width="2" />
+          
+          <!-- Entrance Door Teak -->
+          <rect x="290" y="210" width="45" height="90" fill="#92400e" stroke="#d97706" stroke-width="1.5" />
+          <!-- Living Window -->
+          <rect id="winLiving" x="360" y="210" width="90" height="60" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="1.5" />
+
+          <!-- First Floor Cantilever Mass -->
+          <rect id="bgFirst" x="90" y="80" width="400" height="110" fill="#1e293b" stroke="#6366f1" stroke-width="2" />
+          <!-- Glass Balcony Left -->
+          <rect id="winBalc" x="110" y="110" width="160" height="50" fill="rgba(34, 197, 94, 0.2)" stroke="#22c55e" stroke-width="1.5" />
+          <!-- Master Bedroom Window Right -->
+          <rect id="winMaster" x="300" y="100" width="160" height="70" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+
+          <!-- Night Warm Up-Lighting Fixtures -->
+          <g id="nightLights" style="opacity: 0; transition: opacity 0.4s ease;">
+            <!-- Ground Warm Wall-Washers -->
+            <polygon points="280,300 260,210 320,210" fill="rgba(251, 191, 36, 0.25)" filter="url(#nightGlow)" />
+            <circle cx="290" cy="300" r="4" fill="#fbbf24" filter="url(#nightGlow)" />
+
+            <!-- First Floor Balcony Downlight -->
+            <polygon points="190,80 140,160 240,160" fill="rgba(251, 191, 36, 0.3)" filter="url(#nightGlow)" />
+            <circle cx="190" cy="80" r="4" fill="#fbbf24" filter="url(#nightGlow)" />
+
+            <!-- Window Interior Glow -->
+            <rect x="360" y="210" width="90" height="60" fill="rgba(254, 240, 138, 0.45)" filter="url(#nightGlow)" />
+            <rect x="300" y="100" width="160" height="70" fill="rgba(254, 240, 138, 0.35)" filter="url(#nightGlow)" />
+          </g>
+
+          <text x="290" y="370" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="'JetBrains Mono'" id="txtLightLabel">
+            DAYLIGHT ELEVATION (100% NATURAL AMBIENCE)
+          </text>
+        </svg>
+
+        <div style="font-size: 0.8125rem; color: var(--slate-300); margin-top: 1rem; text-align: center;">
+          Switch to <strong>Night Warm LEDs</strong> to inspect exterior architectural façade cove lights and entrance bollard fixtures.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 4: AUTOCAD DXF & BIM DOWNLOADS -->
+    <section id="tab-cad" class="view-panel">
+      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--slate-800); border-radius: 16px; padding: 2rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">AutoCAD DXF & Vector BIM CAD Packages</h3>
+        <p style="font-size: 0.8125rem; color: var(--slate-400); margin-bottom: 2rem;">
+          Download standardized 2D vector CAD files formatted for your registered structural engineer or municipal liaison.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+          <div style="background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📐</div>
+            <strong style="color: white; font-size: 0.9375rem;">AutoCAD 2D Blueprint (.DXF)</strong>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin: 0.5rem 0 1rem 0;">
+              Layered drawing containing plinth walls, door swings, column centers, and dimensional offsets.
+            </p>
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Downloading DH-2026-FLOORPLAN.DXF...')">
+              Download .DXF (1.4 MB)
+            </button>
+          </div>
+
+          <div style="background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⚡</div>
+            <strong style="color: white; font-size: 0.9375rem;">MEP Electrical & Plumbing (.DWG)</strong>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin: 0.5rem 0 1rem 0;">
+              Sanitary stacks, rainwater sump circuit, distribution board routing, and EV 15A socket wiring.
+            </p>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Downloading DH-2026-MEP-CIRCUITS.DWG...')">
+              Download .DWG (2.1 MB)
+            </button>
+          </div>
+
+          <div style="background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📄</div>
+            <strong style="color: white; font-size: 0.9375rem;">Vector PDF Sanction Package</strong>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin: 0.5rem 0 1rem 0;">
+              High-resolution vector PDF drawing formatted for A3 landscape with engineer signature blocks.
+            </p>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="window.print()">
+              Print Vector Drawing
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function switchStage6Tab(tabId) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.module-tab-btn').forEach(b => b.classList.remove('active'));
+
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+
+      const activeBtn = Array.from(document.querySelectorAll('.module-tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDayNight(mode) {
+      const box = document.getElementById('dayNightBox');
+      const lights = document.getElementById('nightLights');
+      const label = document.getElementById('txtLightLabel');
+
+      if (mode === 'night') {
+        box.classList.add('night');
+        lights.style.opacity = '1';
+        label.textContent = 'WARM ARCHITECTURAL LED FAÇADE ILLUMINATION (NIGHT)';
+        document.getElementById('btnNight').classList.add('active');
+        document.getElementById('btnDay').classList.remove('active');
+      } else {
+        box.classList.remove('night');
+        lights.style.opacity = '0';
+        label.textContent = 'DAYLIGHT ELEVATION (100% NATURAL AMBIENCE)';
+        document.getElementById('btnDay').classList.add('active');
+        document.getElementById('btnNight').classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

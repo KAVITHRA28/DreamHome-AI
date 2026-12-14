@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome AI &mdash; Stage 1 Interactive Wireframes &amp; Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-50: #eef2ff;
+      --primary-100: #e0e7ff;
+      --primary-500: #4f46e5;
+      --primary-600: #4338ca;
+      --primary-700: #3730a3;
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --accent-600: #d97706;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --rose-500: #ef4444;
+      --sky-500: #0ea5e9;
+
+      /* Plan Architectural Colors */
+      --room-living: #e0f2fe;
+      --room-living-stroke: #0284c7;
+      --room-bed: #ede9fe;
+      --room-bed-stroke: #7c3aed;
+      --room-kitchen: #fef3c7;
+      --room-kitchen-stroke: #d97706;
+      --room-bath: #cffafe;
+      --room-bath-stroke: #0891b2;
+      --room-pooja: #ffedd5;
+      --room-pooja-stroke: #ea580c;
+      --room-balcony: #dcfce7;
+      --room-balcony-stroke: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--slate-900);
+      color: var(--slate-50);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Wireframe Navigation Bar */
+    .top-nav {
+      background: var(--slate-800);
+      border-bottom: 1px solid var(--slate-700);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+      color: white;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+    }
+    .logo-title {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+    .screen-pills {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .screen-btn {
+      background: var(--slate-700);
+      border: 1px solid transparent;
+      color: var(--slate-300);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+    .screen-btn:hover {
+      background: var(--slate-600);
+      color: white;
+    }
+    .screen-btn.active {
+      background: var(--primary-500);
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Main Container */
+    .viewport {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1rem;
+      background: radial-gradient(circle at 50% 10%, #1e1b4b 0%, #0f172a 100%);
+    }
+    .screen-frame {
+      width: 100%;
+      max-width: 980px;
+      background: var(--slate-800);
+      border: 1px solid var(--slate-700);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .screen-frame.visible {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Common Components */
+    .screen-header {
+      padding: 1.25rem 1.75rem;
+      background: rgba(15, 23, 42, 0.6);
+      border-bottom: 1px solid var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .screen-body {
+      padding: 2rem 1.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 44px; /* 44px mobile touch target */
+      padding: 0.65rem 1.25rem;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary-500);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-600);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--slate-700);
+      color: var(--slate-50);
+      border: 1px solid var(--slate-600);
+    }
+    .btn-secondary:hover {
+      background: var(--slate-600);
+    }
+    .btn-quick {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-quick:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    /* Trust Badge */
+    .trust-banner {
+      background: rgba(79, 70, 229, 0.12);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--primary-100);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Stepper / Progress Bar */
+    .wizard-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .wizard-progress-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--slate-700);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+    .wizard-progress-fill {
+      height: 100%;
+      background: var(--primary-500);
+      transition: width 0.3s ease;
+    }
+    .step-node {
+      position: relative;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--slate-800);
+      border: 2px solid var(--slate-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--slate-300);
+    }
+    .step-node.active {
+      border-color: var(--primary-500);
+      background: var(--primary-500);
+      color: white;
+      box-shadow: 0 0 12px rgba(79, 70, 229, 0.5);
+    }
+    .step-node.completed {
+      border-color: var(--emerald-500);
+      background: var(--emerald-500);
+      color: white;
+    }
+
+    /* Grid Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 700px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-200);
+      margin-bottom: 0.35rem;
+    }
+    .info-tip {
+      color: var(--slate-400);
+      cursor: help;
+      font-size: 0.75rem;
+      background: var(--slate-700);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-helper {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      margin-top: 0.25rem;
+    }
+    .input-field {
+      width: 100%;
+      min-height: 44px;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-600);
+      border-radius: 8px;
+      color: white;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9375rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .input-field:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
+    }
+    .selectable-card {
+      background: var(--slate-900);
+      border: 2px solid var(--slate-700);
+      border-radius: 10px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .selectable-card:hover {
+      border-color: var(--slate-500);
+    }
+    .selectable-card.selected {
+      border-color: var(--primary-500);
+      background: rgba(79, 70, 229, 0.1);
+    }
+
+    /* Blueprint SVG Canvas */
+    .plan-canvas-container {
+      background: #090d16;
+      border: 1px solid var(--slate-700);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-blueprint {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+    }
+    .canvas-toolbar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pill-tabs {
+      display: flex;
+      background: var(--slate-800);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-tab {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--slate-300);
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .pill-tab.active {
+      background: var(--primary-500);
+      color: white;
+    }
+    .compass-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Score breakdown badge */
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--emerald-500);
+      color: #34d399;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    /* Feasibility Coach Banner */
+    .coach-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(79, 70, 229, 0.1));
+      border: 1px solid var(--accent-500);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .coach-title {
+      font-weight: 700;
+      color: var(--accent-400);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Cost Summary Grid */
+    .cost-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cost-card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-700);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .cost-card.highlight {
+      border-color: var(--emerald-500);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .cost-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Wireframe Switcher -->
+  <header class="top-nav">
+    <div class="logo-container">
+      <div class="logo-badge">STAGE 1</div>
+      <div class="logo-title">DreamHome AI <span style="font-size: 0.75rem; color: var(--slate-400); font-weight: normal;">UX Wireframes</span></div>
+    </div>
+    <div class="screen-pills">
+      <button class="screen-btn active" onclick="showScreen('screen-landing')">1. Landing Page</button>
+      <button class="screen-btn" onclick="showScreen('screen-wizard-1')">2. Wizard (Land)</button>
+      <button class="screen-btn" onclick="showScreen('screen-wizard-3')">3. Wizard (Rooms)</button>
+      <button class="screen-btn" onclick="showScreen('screen-plan')">4. 2D Plan Studio</button>
+      <button class="screen-btn" onclick="showScreen('screen-parking')">5. Parking Clearance</button>
+      <button class="screen-btn" onclick="showScreen('screen-cost')">6. City Cost Engine</button>
+      <button class="screen-btn" onclick="showScreen('screen-recommend')">7. AI Suggestions</button>
+      <button class="screen-btn" onclick="showScreen('screen-export')">8. Dossier Export</button>
+      <button class="screen-btn" onclick="showScreen('screen-login')">9. Login &amp; Sign Up</button>
+      <button class="screen-btn" onclick="showScreen('screen-dashboard')">10. Dashboard</button>
+      <button class="screen-btn" onclick="showScreen('screen-projects')">11. My Projects</button>
+      <button class="screen-btn" onclick="showScreen('screen-profile')">12. Profile</button>
+      <button class="screen-btn" onclick="showScreen('screen-design-system')">🎨 Tokens</button>
+      <a href="http://localhost:3000/dashboard" target="_blank" class="screen-btn" style="background: #2563EB; color: white; border: none; font-weight: 800; text-decoration: none;">⚡ Open Live App &rarr;</a>
+      <a href="stage_2_architecture_engine.html" class="screen-btn" style="background: rgba(79, 70, 229, 0.25); border-color: #6366f1; color: #a5b4fc; text-decoration: none; font-weight: 700;">Stage 2</a>
+      <a href="stage_3_customizer_and_3d_studio.html" class="screen-btn" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; text-decoration: none; font-weight: 700;">Stage 3</a>
+      <a href="stage_4_master_studio_and_walkthrough.html" class="screen-btn" style="background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fde68a; text-decoration: none; font-weight: 700;">Stage 4</a>
+      <a href="stage_5_production_suite.html" class="screen-btn" style="background: rgba(139, 92, 246, 0.2); border-color: #8b5cf6; color: #d8b4fe; text-decoration: none; font-weight: 700;">Stage 5</a>
+      <a href="stage_6_production_deployment_portal.html" class="screen-btn" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); color: white; text-decoration: none; font-weight: 700; border: none;">Stage 6 &rarr;</a>
+    </div>
+  </header>
+
+  <main class="viewport">
+
+    <!-- SCREEN 1: LANDING PAGE -->
+    <section id="screen-landing" class="screen-frame visible">
+      <div class="screen-header">
+        <div style="font-weight: 700; color: var(--primary-100);">DreamHome AI</div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-secondary" style="min-height: 38px; font-size: 0.8125rem;">City Bylaws Guide</button>
+          <button class="btn btn-primary" style="min-height: 38px; font-size: 0.8125rem;" onclick="showScreen('screen-wizard-1')">Start Custom Plan</button>
+        </div>
+      </div>
+      <div class="screen-body" style="text-align: center; padding: 3.5rem 2rem;">
+        <div class="trust-banner" style="max-width: 580px; margin: 0 auto 1.5rem auto;">
+          <span>🌱</span>
+          <span>Zero architect jargon. Compliant 2D layouts & true Bengaluru/Hyderabad construction budgets.</span>
+        </div>
+        <h1 style="font-size: 2.25rem; line-height: 1.25; margin-bottom: 1rem; font-weight: 700;">
+          Plan Your Dream Home in <span style="color: var(--accent-400);">2 Minutes</span> With AI
+        </h1>
+        <p style="color: var(--slate-300); font-size: 1.05rem; max-width: 620px; margin: 0 auto 2rem auto;">
+          Input your plot size. Get 3 mathematically verified floor plans, parking clearance checks, and an itemized city construction budget instantly.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;">
+          <button class="btn btn-quick" onclick="showScreen('screen-plan')">
+            ⚡ Quick Start with Sample (30×40 ft East, Bengaluru)
+          </button>
+          <button class="btn btn-primary" onclick="showScreen('screen-wizard-1')">
+            Enter Your Own Plot Details &rarr;
+          </button>
+        </div>
+
+        <!-- Interactive Mini-Estimator Card in Stage 1 Landing -->
+        <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid var(--slate-700); border-radius: 14px; padding: 1.5rem; max-width: 680px; margin: 0 auto 2.5rem auto; text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--slate-800); padding-bottom: 0.5rem;">
+            <div style="font-size: 0.8125rem; font-weight: 700; color: var(--accent-400);">⚡ INSTANT PLOT ESTIMATOR</div>
+            <div style="font-size: 0.75rem; color: var(--slate-400);">Q4 2026 Metro Index</div>
+          </div>
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div>
+              <label class="form-label">Plot Width: <strong id="lblS1W" style="color: var(--primary-100);">30 ft</strong></label>
+              <input type="range" min="20" max="60" value="30" style="width: 100%; accent-color: var(--primary-500);" oninput="document.getElementById('lblS1W').textContent = this.value + ' ft'; document.getElementById('lblS1Area').textContent = (this.value * 40).toLocaleString() + ' sq ft'; document.getElementById('lblS1Cost').textContent = '₹' + ((this.value * 40 * 0.73 * 2 * 2200) / 100000).toFixed(1) + ' Lakhs';" />
+            </div>
+            <div>
+              <label class="form-label">Total Plot Area</label>
+              <div id="lblS1Area" style="font-family: 'JetBrains Mono'; font-size: 1.15rem; font-weight: 700; color: white;">1,200 sq ft</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--slate-950); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--slate-800);">
+            <div>
+              <div style="font-size: 0.6875rem; color: var(--slate-400); text-transform: uppercase;">Estimated Built-up Construction Cost (G+1)</div>
+              <div id="lblS1Cost" style="font-family: 'JetBrains Mono'; font-size: 1.25rem; font-weight: 800; color: #38bdf8;">₹38.7 Lakhs</div>
+            </div>
+            <button class="btn btn-primary" style="min-height: 34px; padding: 0.4rem 0.85rem; font-size: 0.75rem;" onclick="showScreen('screen-plan')">
+              Generate 2D Layout &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Feature Pillars -->
+        <div class="grid-3" style="text-align: left; margin-top: 1rem;">
+          <div style="background: var(--slate-900); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--slate-700);">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📐</div>
+            <div style="font-weight: 600; margin-bottom: 0.25rem;">True-to-Scale 2D Plans</div>
+            <div style="font-size: 0.8125rem; color: var(--slate-400);">Zero overlapping walls, verified door swings, room sunlight and natural cross-ventilation.</div>
+          </div>
+          <div style="background: var(--slate-900); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--slate-700);">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🚗</div>
+            <div style="font-weight: 600; margin-bottom: 0.25rem;">Guaranteed Car Clearance</div>
+            <div style="font-size: 0.8125rem; color: var(--slate-400);">Ensures your SUV or Sedan fits without scraping walls or blocking the main gate.</div>
+          </div>
+          <div style="background: var(--slate-900); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--slate-700);">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💰</div>
+            <div style="font-weight: 600; margin-bottom: 0.25rem;">City-Based Cost Range</div>
+            <div style="font-size: 0.8125rem; color: var(--slate-400);">Fresh Q4 2026 contractor rate indices for Bengaluru, Hyderabad, Chennai, and Pune.</div>
+          </div>
+        </div>
+
+        <!-- Complete 6-Stage Roadmap Showcase on Stage 1 Landing -->
+        <div style="margin-top: 2.5rem; text-align: left; background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: 14px; padding: 1.5rem;">
+          <div style="font-weight: 700; font-size: 0.9375rem; color: white; margin-bottom: 0.35rem;">
+            🗺️ Interactive Architectural Engineering Roadmap (Stages 1 to 6)
+          </div>
+          <p style="font-size: 0.75rem; color: var(--slate-400); margin-bottom: 1rem;">
+            Access each stage of the computational design engine directly:
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+            <a href="stage_1_wireframe_prototype.html" style="background: var(--slate-800); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-700); text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 0.6875rem; font-weight: bold; color: #818cf8; font-family: 'JetBrains Mono';">STAGE 1</div>
+              <div style="font-weight: 600; font-size: 0.8125rem;">UX Wireframes</div>
+            </a>
+            <a href="stage_2_architecture_engine.html" style="background: var(--slate-800); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-700); text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 0.6875rem; font-weight: bold; color: #38bdf8; font-family: 'JetBrains Mono';">STAGE 2</div>
+              <div style="font-weight: 600; font-size: 0.8125rem;">Dynamic 2D Engine</div>
+            </a>
+            <a href="stage_3_customizer_and_3d_studio.html" style="background: var(--slate-800); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-700); text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 0.6875rem; font-weight: bold; color: #34d399; font-family: 'JetBrains Mono';">STAGE 3</div>
+              <div style="font-weight: 600; font-size: 0.8125rem;">Room Sizer & 3D</div>
+            </a>
+            <a href="stage_4_master_studio_and_walkthrough.html" style="background: var(--slate-800); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-700); text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 0.6875rem; font-weight: bold; color: #fbbf24; font-family: 'JetBrains Mono';">STAGE 4</div>
+              <div style="font-weight: 600; font-size: 0.8125rem;">Master 360° Studio</div>
+            </a>
+            <a href="stage_5_production_suite.html" style="background: var(--slate-800); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-700); text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 0.6875rem; font-weight: bold; color: #c084fc; font-family: 'JetBrains Mono';">STAGE 5</div>
+              <div style="font-weight: 600; font-size: 0.8125rem;">Execution Suite</div>
+            </a>
+            <a href="stage_6_production_deployment_portal.html" style="background: var(--slate-800); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--slate-700); text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 0.6875rem; font-weight: bold; color: #38bdf8; font-family: 'JetBrains Mono';">STAGE 6</div>
+              <div style="font-weight: 600; font-size: 0.8125rem;">Bidding & Escrow</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: WIZARD STEP 1 (LAND) -->
+    <section id="screen-wizard-1" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.8125rem; color: var(--slate-400);">STEP 1 OF 5</div>
+          <div style="font-weight: 700;">Land & Boundary Details</div>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="showScreen('screen-plan')">
+          Skip & Use Smart Defaults &rarr;
+        </button>
+      </div>
+      <div class="screen-body">
+        <!-- Progress Bar -->
+        <div class="wizard-progress-bar">
+          <div class="wizard-progress-track"><div class="wizard-progress-fill" style="width: 20%;"></div></div>
+          <div class="step-node active">1</div>
+          <div class="step-node">2</div>
+          <div class="step-node">3</div>
+          <div class="step-node">4</div>
+          <div class="step-node">5</div>
+        </div>
+
+        <div class="trust-banner">
+          <span>💡</span>
+          <span>We've pre-filled a standard 30×40 ft plot. Adjust anytime — changes update your buildable footprint instantly.</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">
+              Plot Width (Frontage)
+              <span class="info-tip" title="Road facing boundary width in feet">?</span>
+            </label>
+            <input type="number" class="input-field" value="30" />
+            <div class="form-helper">Example: 30 ft (Road side)</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              Plot Depth (Length)
+              <span class="info-tip" title="Depth from road to rear boundary in feet">?</span>
+            </label>
+            <input type="number" class="input-field" value="40" />
+            <div class="form-helper">Example: 40 ft (Total Area: 1,200 sq ft)</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Main Road Facing Direction</label>
+          <div class="grid-3" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="selectable-card selected">🌅 East (Recommended)</div>
+            <div class="selectable-card">☀️ North</div>
+            <div class="selectable-card">🌄 West</div>
+            <div class="selectable-card">🌞 South</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Road Width in Front of Plot</label>
+          <div class="grid-3">
+            <div class="selectable-card">20 ft (Lane)</div>
+            <div class="selectable-card selected">30 ft (Standard Metro)</div>
+            <div class="selectable-card">40 ft+ (Avenue)</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid var(--slate-700); padding-top: 1.5rem;">
+          <button class="btn btn-secondary" onclick="showScreen('screen-landing')">&larr; Back</button>
+          <button class="btn btn-primary" onclick="showScreen('screen-wizard-3')">Continue to House & Rooms &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: WIZARD STEP 3 (ROOMS) -->
+    <section id="screen-wizard-3" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.8125rem; color: var(--slate-400);">STEP 3 OF 5</div>
+          <div style="font-weight: 700;">Room Requirements & Family Layout</div>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="showScreen('screen-plan')">
+          Skip & Use Smart Defaults &rarr;
+        </button>
+      </div>
+      <div class="screen-body">
+        <div class="wizard-progress-bar">
+          <div class="wizard-progress-track"><div class="wizard-progress-fill" style="width: 60%;"></div></div>
+          <div class="step-node completed">✓</div>
+          <div class="step-node completed">✓</div>
+          <div class="step-node active">3</div>
+          <div class="step-node">4</div>
+          <div class="step-node">5</div>
+        </div>
+
+        <div class="coach-card">
+          <div class="coach-title">
+            <span>✨</span>
+            <span>Feasibility Check: 1,200 sq ft Plot (G+1 Duplex)</span>
+          </div>
+          <div style="font-size: 0.875rem; color: var(--slate-200);">
+            Buildable envelope: <strong>880 sq ft per floor</strong> (after leaving 3.5 ft front & 2.5 ft side setbacks). A comfortable <strong>3BHK</strong> fits perfectly across 2 floors.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select BHK Configuration</label>
+          <div class="grid-3" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="selectable-card">1 BHK</div>
+            <div class="selectable-card">2 BHK</div>
+            <div class="selectable-card selected">3 BHK (Duplex)</div>
+            <div class="selectable-card">4 BHK</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Special Family Rooms to Include</label>
+          <div class="grid-2">
+            <div class="selectable-card selected" style="text-align: left; display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">🪔</span>
+              <div>
+                <div style="font-weight: 600;">Pooja Room</div>
+                <div style="font-size: 0.75rem; color: var(--slate-400);">North-East corner orientation</div>
+              </div>
+            </div>
+            <div class="selectable-card selected" style="text-align: left; display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">💻</span>
+              <div>
+                <div style="font-weight: 600;">Work-From-Home Study</div>
+                <div style="font-size: 0.75rem; color: var(--slate-400);">Quiet 1st floor corner nook</div>
+              </div>
+            </div>
+            <div class="selectable-card selected" style="text-align: left; display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">🧺</span>
+              <div>
+                <div style="font-weight: 600;">Utility Balcony</div>
+                <div style="font-size: 0.75rem; color: var(--slate-400);">Attached to kitchen for wash area</div>
+              </div>
+            </div>
+            <div class="selectable-card" style="text-align: left; display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">📦</span>
+              <div>
+                <div style="font-weight: 600;">Dedicated Store Room</div>
+                <div style="font-size: 0.75rem; color: var(--slate-400);">Pantry & luggage storage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid var(--slate-700); padding-top: 1.5rem;">
+          <button class="btn btn-secondary" onclick="showScreen('screen-wizard-1')">&larr; Back</button>
+          <button class="btn btn-primary" onclick="showScreen('screen-plan')">Generate 2D Floor Plans &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: 2D FLOOR PLAN STUDIO -->
+    <section id="screen-plan" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.75rem; color: var(--emerald-500); font-weight: 700;">PLAN GENERATED IN 1.4s</div>
+          <div style="font-weight: 700; font-size: 1.125rem;">Ground Floor — 30×40 ft East Facing</div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <div class="score-badge">★ Score: 94/100 (Optimal Light & Ventilation)</div>
+          <button class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="showScreen('screen-export')">Export PDF</button>
+        </div>
+      </div>
+      <div class="screen-body">
+        <!-- Layout Alternative Selector & Canvas Controls -->
+        <div class="canvas-toolbar">
+          <div class="pill-tabs">
+            <button class="pill-tab active">Option 1: Balanced (Rec)</button>
+            <button class="pill-tab">Option 2: Spacious Hall</button>
+            <button class="pill-tab">Option 3: Pure Vastu</button>
+          </div>
+          <div class="pill-tabs">
+            <button class="pill-tab active">Ground Floor</button>
+            <button class="pill-tab">First Floor</button>
+          </div>
+          <div class="compass-box">
+            <span>🧭</span>
+            <span>EAST FACING</span>
+          </div>
+        </div>
+
+        <!-- Architectural SVG Floor Plan -->
+        <div class="plan-canvas-container">
+          <svg class="svg-blueprint" viewBox="0 0 540 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid Background Lines -->
+            <defs>
+              <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.75"/>
+              </pattern>
+            </defs>
+            <rect width="540" height="400" fill="#090d16" />
+            <rect width="540" height="400" fill="url(#smallGrid)" />
+
+            <!-- Plot Outer Boundary (Dashed red/white line: 30ft x 40ft) -->
+            <rect x="30" y="25" width="480" height="350" fill="none" stroke="#475569" stroke-dasharray="6,4" stroke-width="2" />
+            <text x="270" y="20" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="'JetBrains Mono', monospace">PLOT BOUNDARY: 30'-0" WIDTH</text>
+            <text x="525" y="205" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(90, 525, 205)" font-family="'JetBrains Mono', monospace">40'-0" DEPTH</text>
+
+            <!-- Setback Garden Area (Green tint) -->
+            <rect x="30" y="25" width="480" height="350" fill="#064e3b" fill-opacity="0.15" />
+
+            <!-- Buildable Plinth Envelope (Exterior Wall 9" thickness) -->
+            <rect x="70" y="70" width="400" height="270" fill="#1e293b" stroke="#64748b" stroke-width="4" rx="4" />
+
+            <!-- ROOM 1: Car Porch / Parking -->
+            <rect x="70" y="70" width="150" height="130" fill="var(--room-living)" fill-opacity="0.25" stroke="var(--slate-400)" stroke-width="2" />
+            <!-- Vehicle Graphic Representation -->
+            <rect x="95" y="85" width="100" height="85" rx="10" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="145" y="130" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle" font-family="'Plus Jakarta Sans'">CAR PARKING</text>
+            <text x="145" y="145" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">10'-0" x 15'-0"</text>
+
+            <!-- ROOM 2: Living / Foyer Hall -->
+            <rect x="220" y="70" width="250" height="130" fill="var(--room-living)" fill-opacity="0.4" stroke="var(--room-living-stroke)" stroke-width="2" />
+            <text x="345" y="125" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">LIVING & DINING</text>
+            <text x="345" y="145" fill="#38bdf8" font-size="10" text-anchor="middle" font-family="'JetBrains Mono'">16'-6" x 14'-0" (231 sq ft)</text>
+
+            <!-- ROOM 3: Ground Floor Bedroom (Elderly Accessible) -->
+            <rect x="70" y="200" width="170" height="140" fill="var(--room-bed)" fill-opacity="0.4" stroke="var(--room-bed-stroke)" stroke-width="2" />
+            <text x="155" y="260" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">BEDROOM 1</text>
+            <text x="155" y="280" fill="#c084fc" font-size="10" text-anchor="middle" font-family="'JetBrains Mono'">11'-0" x 12'-0"</text>
+
+            <!-- ROOM 4: Attached Bathroom -->
+            <rect x="240" y="200" width="80" height="80" fill="var(--room-bath)" fill-opacity="0.4" stroke="var(--room-bath-stroke)" stroke-width="2" />
+            <text x="280" y="240" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">BATH</text>
+            <text x="280" y="255" fill="#22d3ee" font-size="8" text-anchor="middle" font-family="'JetBrains Mono'">5'x7'</text>
+
+            <!-- ROOM 5: Pooja Nook (Ishanya NE) -->
+            <rect x="240" y="280" width="80" height="60" fill="var(--room-pooja)" fill-opacity="0.5" stroke="var(--room-pooja-stroke)" stroke-width="2" />
+            <text x="280" y="312" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">🪔 POOJA</text>
+
+            <!-- ROOM 6: Kitchen (Agni SE) -->
+            <rect x="320" y="200" width="150" height="140" fill="var(--room-kitchen)" fill-opacity="0.4" stroke="var(--room-kitchen-stroke)" stroke-width="2" />
+            <text x="395" y="260" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">KITCHEN</text>
+            <text x="395" y="280" fill="#fbbf24" font-size="10" text-anchor="middle" font-family="'JetBrains Mono'">10'-0" x 11'-6"</text>
+
+            <!-- Door Swings (Arcs) -->
+            <path d="M 220 150 A 25 25 0 0 0 245 175" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="220" y1="150" x2="220" y2="175" stroke="#f8fafc" stroke-width="2" />
+
+            <!-- North Compass Rose -->
+            <g transform="translate(480, 50)">
+              <circle cx="0" cy="0" r="16" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+              <polygon points="0,-12 4,2 0,0 -4,2" fill="#ef4444" />
+              <polygon points="0,12 4,0 0,0 -4,0" fill="#94a3b8" />
+              <text x="0" y="-14" fill="#ef4444" font-size="9" font-weight="700" text-anchor="middle">N</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Quick Metrics Bar -->
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: space-between; flex-wrap: wrap;">
+          <div style="font-size: 0.875rem;">
+            <span style="color: var(--slate-400);">Carpet Area:</span> <strong>820 sq ft</strong> (Ground) + <strong>840 sq ft</strong> (First)
+          </div>
+          <div style="font-size: 0.875rem;">
+            <span style="color: var(--slate-400);">Vastu Compliance:</span> <strong style="color: #34d399;">88% (Pooja in NE, Kitchen in SE)</strong>
+          </div>
+          <div style="font-size: 0.875rem;">
+            <span style="color: var(--slate-400);">Estimated Cost:</span> <strong>₹44.5L – ₹49.8L</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" onclick="showScreen('screen-parking')" style="flex: 1;">
+            🚗 Inspect Parking Clearance &rarr;
+          </button>
+          <button class="btn btn-primary" onclick="showScreen('screen-cost')" style="flex: 1;">
+            💰 View Detailed Cost Breakdown &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: PARKING CLEARANCE VIEW -->
+    <section id="screen-parking" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.8125rem; color: var(--emerald-500); font-weight: 700;">PARKING CLEARANCE: VERIFIED FIT</div>
+          <div style="font-weight: 700;">Vehicle Turning & Porch Dimensions</div>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 36px;" onclick="showScreen('screen-plan')">Back to Floor Plan</button>
+      </div>
+      <div class="screen-body">
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="selectable-card selected" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="font-weight: 700;">🚘 Tata Nexon / Hyundai Creta</span>
+              <span style="color: var(--emerald-500); font-weight: 700;">FITS</span>
+            </div>
+            <div style="font-size: 0.8125rem; color: var(--slate-400); margin-top: 0.25rem;">
+              Stall Footprint: <strong>9'-0" × 15'-6"</strong> (Clearance: 2.2 ft on driver side door)
+            </div>
+          </div>
+          <div class="selectable-card selected" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="font-weight: 700;">🛵 2× Two-Wheelers / EV Scooter</span>
+              <span style="color: var(--emerald-500); font-weight: 700;">FITS</span>
+            </div>
+            <div style="font-size: 0.8125rem; color: var(--slate-400); margin-top: 0.25rem;">
+              Dedicated Nook: <strong>5'-0" × 6'-0"</strong> with 15A EV socket line
+            </div>
+          </div>
+        </div>
+
+        <div class="plan-canvas-container" style="padding: 1.5rem;">
+          <svg viewBox="0 0 460 220" style="width: 100%; max-width: 500px;">
+            <rect width="460" height="220" fill="#090d16" rx="8" />
+            <!-- Main Gate Line -->
+            <line x1="20" y1="110" x2="100" y2="110" stroke="#f59e0b" stroke-width="4" stroke-dasharray="4,4" />
+            <text x="60" y="100" fill="#f59e0b" font-size="10" text-anchor="middle">10 FT MAIN GATE</text>
+
+            <!-- Driveway Turning Arc -->
+            <path d="M 60 110 Q 150 110 200 60" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,4" />
+            <text x="140" y="85" fill="#38bdf8" font-size="9">Turning Arc: 12.5 ft Radius</text>
+
+            <!-- Car Bay Box -->
+            <rect x="200" y="25" width="220" height="150" fill="#1e293b" stroke="#10b981" stroke-width="2" rx="6" />
+            <!-- Car Body -->
+            <rect x="230" y="45" width="160" height="85" rx="8" fill="#334155" stroke="#94a3b8" />
+            <text x="310" y="85" fill="white" font-size="11" font-weight="700" text-anchor="middle">COMPACT SUV (13'-1" L)</text>
+            <text x="310" y="102" fill="#34d399" font-size="9" text-anchor="middle">Door Swing Margin: +2'-4" CLEAR</text>
+
+            <!-- Two Wheeler Slots -->
+            <rect x="230" y="145" width="60" height="25" fill="#0f172a" stroke="#cbd5e1" stroke-width="1" />
+            <text x="260" y="161" fill="#cbd5e1" font-size="8" text-anchor="middle">BIKE 1</text>
+            <rect x="300" y="145" width="60" height="25" fill="#0f172a" stroke="#cbd5e1" stroke-width="1" />
+            <text x="330" y="161" fill="#cbd5e1" font-size="8" text-anchor="middle">BIKE 2</text>
+          </svg>
+        </div>
+
+        <div style="margin-top: 1.5rem; text-align: right;">
+          <button class="btn btn-primary" onclick="showScreen('screen-cost')">Proceed to Cost Breakdown &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: CITY COST ESTIMATOR -->
+    <section id="screen-cost" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.8125rem; color: var(--accent-400); font-weight: 700;">BENGALURU RATE INDEX (Q4 2026)</div>
+          <div style="font-weight: 700;">Itemized Construction Cost Projections</div>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 36px;" onclick="showScreen('screen-export')">Export Dossier</button>
+      </div>
+      <div class="screen-body">
+        <!-- 3 Range Cards -->
+        <div class="cost-metric-grid">
+          <div class="cost-card">
+            <div style="font-size: 0.8125rem; color: var(--slate-400);">Conservative / Basic</div>
+            <div class="cost-val" style="color: var(--slate-300);">₹41.2 L</div>
+            <div style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.25rem;">@ ₹1,850 / sq ft</div>
+          </div>
+          <div class="cost-card highlight">
+            <div style="font-size: 0.8125rem; color: var(--emerald-500); font-weight: 700;">Expected / Standard (Rec)</div>
+            <div class="cost-val" style="color: #34d399;">₹47.5 L</div>
+            <div style="font-size: 0.75rem; color: #34d399; margin-top: 0.25rem;">@ ₹2,150 / sq ft</div>
+          </div>
+          <div class="cost-card">
+            <div style="font-size: 0.8125rem; color: var(--slate-400);">Premium / Luxury</div>
+            <div class="cost-val" style="color: var(--accent-400);">₹56.8 L</div>
+            <div style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.25rem;">@ ₹2,600 / sq ft</div>
+          </div>
+        </div>
+
+        <!-- Category Cost Breakdown -->
+        <div style="background: var(--slate-900); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--slate-700); margin-bottom: 1.5rem;">
+          <div style="font-weight: 600; margin-bottom: 1rem;">Major Expense Breakdown (Expected Quality)</div>
+          
+          <div style="margin-bottom: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem;">
+              <span>1. RCC Structure & Masonry (Cement, Steel, Blocks)</span>
+              <strong>₹22.8 L (48%)</strong>
+            </div>
+            <div style="height: 8px; background: var(--slate-800); border-radius: 4px; overflow: hidden;">
+              <div style="width: 48%; height: 100%; background: var(--primary-500);"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem;">
+              <span>2. Flooring, Tiling & Kitchen Granite</span>
+              <strong>₹8.1 L (17%)</strong>
+            </div>
+            <div style="height: 8px; background: var(--slate-800); border-radius: 4px; overflow: hidden;">
+              <div style="width: 17%; height: 100%; background: var(--emerald-500);"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem;">
+              <span>3. Plumbing, Sanitaryware & Electricals</span>
+              <strong>₹7.1 L (15%)</strong>
+            </div>
+            <div style="height: 8px; background: var(--slate-800); border-radius: 4px; overflow: hidden;">
+              <div style="width: 15%; height: 100%; background: var(--sky-500);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem;">
+              <span>4. Doors, Windows, Painting & Contingency (10%)</span>
+              <strong>₹9.5 L (20%)</strong>
+            </div>
+            <div style="height: 8px; background: var(--slate-800); border-radius: 4px; overflow: hidden;">
+              <div style="width: 20%; height: 100%; background: var(--accent-500);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 1rem;">
+          <button class="btn btn-secondary" onclick="showScreen('screen-recommend')">💡 View AI Optimization Tips</button>
+          <button class="btn btn-primary" onclick="showScreen('screen-export')">Download Contractor Ready PDF Dossier &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: AI RECOMMENDATIONS -->
+    <section id="screen-recommend" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.8125rem; color: var(--accent-400); font-weight: 700;">AI SPACE & BUDGET COPILOT</div>
+          <div style="font-weight: 700;">3 High-Impact Recommendations for Your Plan</div>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 36px;" onclick="showScreen('screen-plan')">Back to Plan</button>
+      </div>
+      <div class="screen-body">
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="background: var(--slate-900); border: 1px solid var(--slate-700); border-radius: 10px; padding: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="max-width: 68%;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">SAVE ₹1.8 L</span>
+                <strong style="font-size: 0.9375rem;">Stack Plumbing Shafts</strong>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--slate-300);">Aligning the 1st floor master bathroom directly above the ground floor toilet saves 45 ft of horizontal plumbing lines.</p>
+            </div>
+            <button class="btn btn-primary" style="font-size: 0.8125rem; min-height: 36px;">Apply to Plan</button>
+          </div>
+
+          <div style="background: var(--slate-900); border: 1px solid var(--slate-700); border-radius: 10px; padding: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="max-width: 68%;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span style="background: rgba(14, 165, 233, 0.2); color: #38bdf8; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">+24% DAYLIGHT</span>
+                <strong style="font-size: 0.9375rem;">Add North Skylight in Stairwell</strong>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--slate-300);">Brings soft diffused light deep into the center living hall, reducing daytime electricity usage.</p>
+            </div>
+            <button class="btn btn-secondary" style="font-size: 0.8125rem; min-height: 36px;">Preview</button>
+          </div>
+
+          <div style="background: var(--slate-900); border: 1px solid var(--slate-700); border-radius: 10px; padding: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="max-width: 68%;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">VASTU BOOST</span>
+                <strong style="font-size: 0.9375rem;">Shift Kitchen Cooktop to East</strong>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--slate-300);">Aligns chef facing toward rising sun for positive energy flow in the Agni zone.</p>
+            </div>
+            <button class="btn btn-primary" style="font-size: 0.8125rem; min-height: 36px;">Apply to Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: DOSSIER EXPORT -->
+    <section id="screen-export" class="screen-frame">
+      <div class="screen-header">
+        <div>
+          <div style="font-size: 0.8125rem; color: var(--primary-100);">PLANNING DOSSIER READY</div>
+          <div style="font-weight: 700;">Download & Professional Hand-off</div>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 36px;" onclick="showScreen('screen-plan')">Back to Studio</button>
+      </div>
+      <div class="screen-body">
+        <div class="trust-banner" style="margin-bottom: 1.5rem;">
+          <span>🌱</span>
+          <span>This brief is configured to hand directly to your licensed structural engineer or civil contractor.</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2rem;">
+          <div style="background: var(--slate-900); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--slate-700);">
+            <div style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">📄 Complete PDF Dossier</div>
+            <ul style="font-size: 0.8125rem; color: var(--slate-300); margin-bottom: 1.25rem; line-height: 1.7; padding-left: 1.2rem;">
+              <li>High-res Ground & 1st Floor 2D blueprints with door/window schedules</li>
+              <li>Vehicle turning clearance & EV charging routing</li>
+              <li>Itemized Bangalore Q4 2026 cost sheet with material grades</li>
+              <li>"10 Questions to Ask Your Contractor" checklist</li>
+            </ul>
+            <button class="btn btn-primary" style="width: 100%;">Download High-Res PDF (3 Pages)</button>
+          </div>
+
+          <div style="background: var(--slate-900); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--slate-700);">
+            <div style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">🔗 Family Sharing Link</div>
+            <p style="font-size: 0.8125rem; color: var(--slate-300); margin-bottom: 1.25rem;">
+              Share a read-only interactive 2D viewer link on WhatsApp with spouse or parents.
+            </p>
+            <input type="text" class="input-field" value="https://dreamhome.ai/p/bengaluru-30x40-sharma-2026" readonly style="margin-bottom: 0.75rem;" />
+            <button class="btn btn-secondary" style="width: 100%;">Copy WhatsApp Link</button>
+          </div>
+        </div>
+
+        <!-- Architect Checklist Teaser -->
+        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--slate-700); border-radius: 10px; padding: 1.25rem;">
+          <strong style="display: block; margin-bottom: 0.5rem;">📋 What to verify with your structural engineer:</strong>
+          <div class="grid-2" style="font-size: 0.8125rem; color: var(--slate-400);">
+            <div>1. Soil bearing capacity (SBC) test for column depth</div>
+            <div>2. Rainwater harvesting sump sizing for 1,200 sq ft roof</div>
+            <div>3. Municipal sanction fees for BBMP approval</div>
+            <div>4. Water tanker vs borewell availability in locality</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: DESIGN SYSTEM TOKENS EXPLORER -->
+    <section id="screen-design-system" class="screen-frame">
+      <div class="screen-header">
+        <div style="font-weight: 700;">Design Tokens & Component Styleguide</div>
+        <button class="btn btn-secondary" style="min-height: 36px;" onclick="showScreen('screen-landing')">Back to Landing</button>
+      </div>
+      <div class="screen-body">
+        <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--slate-300);">Color Hierarchy</h3>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+          <div style="background: var(--primary-500); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.75rem;">Primary #4f46e5</div>
+          <div style="background: var(--accent-500); color: black; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700;">Accent #f59e0b</div>
+          <div style="background: var(--slate-800); border: 1px solid var(--slate-600); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.75rem;">Surface #1e293b</div>
+          <div style="background: var(--emerald-500); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.75rem;">Success #10b981</div>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--slate-300);">Architectural Room Fill Tokens</h3>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+          <div style="background: var(--room-living); color: #0369a1; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Living / Foyer</div>
+          <div style="background: var(--room-bed); color: #6d28d9; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Bedrooms</div>
+          <div style="background: var(--room-kitchen); color: #b45309; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Kitchen</div>
+          <div style="background: var(--room-bath); color: #0e7490; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Bathroom</div>
+          <div style="background: var(--room-pooja); color: #c2410c; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Pooja</div>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--slate-300);">Typography & Touch Targets</h3>
+        <p style="font-size: 0.8125rem; color: var(--slate-400);">
+          Font Family: <strong>Plus Jakarta Sans</strong> (Headings/Body), <strong>JetBrains Mono</strong> (Dimensions/Blueprints).<br>
+          Touch Target: Minimum <strong>44px × 44px</strong> across all interactable elements for mobile thumb-first ergonomics.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. SCREEN: LOGIN & SIGN UP -->
+    <section id="screen-login" class="screen-frame">
+      <div class="screen-header">
+        <div style="font-weight: 700;">Screen 9: User Authentication &amp; Registration Portal</div>
+        <a href="http://localhost:3000/login" target="_blank" class="btn btn-primary" style="text-decoration: none;">Launch Live Login Page &rarr;</a>
+      </div>
+      <div class="screen-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto; background: #111318; border: 1px solid #262e3d; border-radius: 16px; padding: 2rem;">
+          <div>
+            <div style="font-size: 0.75rem; color: #2563EB; font-weight: 700; text-transform: uppercase;">DreamHome AI</div>
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: white; margin: 0.25rem 0;">Welcome Back!</h2>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 1.5rem;">Your dream home journey starts here.</p>
+            
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.25rem; font-weight: 600;">EMAIL ADDRESS</label>
+              <input type="text" value="mounika@dreamhome.ai" style="width: 100%; padding: 0.6rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 8px; color: white; font-size: 0.8125rem;" />
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.25rem; font-weight: 600;">PASSWORD</label>
+              <input type="password" value="••••••••••••" style="width: 100%; padding: 0.6rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 8px; color: white; font-size: 0.8125rem;" />
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #94a3b8; margin-bottom: 1.25rem;">
+              <label><input type="checkbox" checked /> Remember Me</label>
+              <a href="#" style="color: #F59E0B; text-decoration: none;">Forgot Password?</a>
+            </div>
+
+            <a href="http://localhost:3000/login" target="_blank" style="display: block; text-align: center; background: #2563EB; color: white; padding: 0.75rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.875rem;">Log In to DreamHome</a>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #1e293b, #0f172a); border-radius: 12px; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid #334155;">
+            <div style="font-size: 0.75rem; color: #F59E0B; font-weight: 800; text-transform: uppercase;">DreamHome AI Architecture</div>
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: white; margin: 0.5rem 0;">Design Your Dream.<br><span style="color: #60a5fa;">Build Your Future.</span></h3>
+            <p style="font-size: 0.75rem; color: #94a3b8;">Transform land measurements into verified 2D floor plans, car clearance checks, and contractor budgets in under 2 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SCREEN: USER DASHBOARD -->
+    <section id="screen-dashboard" class="screen-frame">
+      <div class="screen-header">
+        <div style="font-weight: 700;">Screen 10: User Dashboard &amp; Real-Time Summary Cards</div>
+        <a href="http://localhost:3000/dashboard" target="_blank" class="btn btn-primary" style="text-decoration: none;">Open Live Dashboard &rarr;</a>
+      </div>
+      <div class="screen-body">
+        <div style="background: #172033; border: 1px solid #263348; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem;">
+          <span style="font-size: 0.7rem; background: rgba(37,99,235,0.2); color: #93c5fd; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 700;">ACTIVE SESSION</span>
+          <h2 style="font-size: 1.6rem; font-weight: 800; color: white; margin: 0.5rem 0 0.25rem 0;">Welcome Back, Mounika!</h2>
+          <p style="font-size: 0.85rem; color: #cbd5e1;">Let's continue designing your dream home. Review municipal setback compliances or create a new floor plan.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8; font-weight: 700;">TOTAL PROJECTS</div>
+            <div style="font-size: 1.75rem; font-weight: 900; color: white; margin: 0.25rem 0;">3</div>
+            <div style="font-size: 0.7rem; color: #64748b;">Active designs in vault</div>
+          </div>
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8; font-weight: 700;">COMPLETED DESIGNS</div>
+            <div style="font-size: 1.75rem; font-weight: 900; color: #10b981; margin: 0.25rem 0;">2</div>
+            <div style="font-size: 0.7rem; color: #64748b;">Ready for municipal filing</div>
+          </div>
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8; font-weight: 700;">SAVED FLOOR PLANS</div>
+            <div style="font-size: 1.75rem; font-weight: 900; color: #f59e0b; margin: 0.25rem 0;">1</div>
+            <div style="font-size: 0.7rem; color: #64748b;">Active 2D blueprint drafts</div>
+          </div>
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8; font-weight: 700;">RECENT PROJECTS</div>
+            <div style="font-size: 1.75rem; font-weight: 900; color: #38bdf8; margin: 0.25rem 0;">3</div>
+            <div style="font-size: 0.7rem; color: #64748b;">Updated this week</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. SCREEN: MY PROJECTS -->
+    <section id="screen-projects" class="screen-frame">
+      <div class="screen-header">
+        <div style="font-weight: 700;">Screen 11: My Projects Portfolio &amp; Filtering</div>
+        <a href="http://localhost:3000/projects" target="_blank" class="btn btn-primary" style="text-decoration: none;">Open Live My Projects &rarr;</a>
+      </div>
+      <div class="screen-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 1rem;">
+          <input type="text" placeholder="🔍 Search projects by name..." style="flex: 1; max-width: 380px; padding: 0.6rem 0.85rem; background: #161c26; border: 1px solid #242e3f; border-radius: 8px; color: white; font-size: 0.8125rem;" />
+          <div style="display: flex; gap: 0.5rem;">
+            <span style="background: #2563EB; color: white; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700;">All Projects</span>
+            <span style="background: #161c26; color: #94a3b8; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.75rem; border: 1px solid #242e3f;">1BHK</span>
+            <span style="background: #161c26; color: #94a3b8; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.75rem; border: 1px solid #242e3f;">2BHK</span>
+            <span style="background: #161c26; color: #94a3b8; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.75rem; border: 1px solid #242e3f;">3BHK</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;">
+          <!-- Sample Card 1 -->
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #3b82f6; font-weight: 700; margin-bottom: 0.5rem;">
+              <span>3BHK • G+1 DUPLEX</span>
+              <span style="color: #64748b;">Nov 2026</span>
+            </div>
+            <div style="font-weight: 800; font-size: 1rem; color: white; margin-bottom: 0.75rem;">30x40 Contemporary Duplex</div>
+            <div style="background: #0f131a; height: 110px; border-radius: 8px; border: 1px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #38bdf8; margin-bottom: 0.75rem;">
+              📐 2D Layout Preview (30′ × 40′)
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.25rem; font-size: 0.7rem; text-align: center;">
+              <span style="background: #2563EB; color: white; padding: 0.35rem; border-radius: 6px; font-weight: 700;">View</span>
+              <span style="background: #1e293b; color: #f59e0b; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Edit</span>
+              <span style="background: #1e293b; color: #38bdf8; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Export</span>
+              <span style="background: rgba(244,63,94,0.15); color: #f43f5e; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Delete</span>
+            </div>
+          </div>
+
+          <!-- Sample Card 2 -->
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #3b82f6; font-weight: 700; margin-bottom: 0.5rem;">
+              <span>4BHK • G+2 TRIPLEX</span>
+              <span style="color: #64748b;">Nov 2026</span>
+            </div>
+            <div style="font-weight: 800; font-size: 1rem; color: white; margin-bottom: 0.75rem;">40x60 Vastu Villa</div>
+            <div style="background: #0f131a; height: 110px; border-radius: 8px; border: 1px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #38bdf8; margin-bottom: 0.75rem;">
+              📐 2D Layout Preview (40′ × 60′)
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.25rem; font-size: 0.7rem; text-align: center;">
+              <span style="background: #2563EB; color: white; padding: 0.35rem; border-radius: 6px; font-weight: 700;">View</span>
+              <span style="background: #1e293b; color: #f59e0b; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Edit</span>
+              <span style="background: #1e293b; color: #38bdf8; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Export</span>
+              <span style="background: rgba(244,63,94,0.15); color: #f43f5e; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Delete</span>
+            </div>
+          </div>
+
+          <!-- Sample Card 3 -->
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 12px; padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #3b82f6; font-weight: 700; margin-bottom: 0.5rem;">
+              <span>2BHK • G+1 DUPLEX</span>
+              <span style="color: #64748b;">Nov 2026</span>
+            </div>
+            <div style="font-weight: 800; font-size: 1rem; color: white; margin-bottom: 0.75rem;">25x40 Rental Duplex</div>
+            <div style="background: #0f131a; height: 110px; border-radius: 8px; border: 1px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #38bdf8; margin-bottom: 0.75rem;">
+              📐 2D Layout Preview (25′ × 40′)
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.25rem; font-size: 0.7rem; text-align: center;">
+              <span style="background: #2563EB; color: white; padding: 0.35rem; border-radius: 6px; font-weight: 700;">View</span>
+              <span style="background: #1e293b; color: #f59e0b; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Edit</span>
+              <span style="background: #1e293b; color: #38bdf8; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Export</span>
+              <span style="background: rgba(244,63,94,0.15); color: #f43f5e; padding: 0.35rem; border-radius: 6px; font-weight: 700;">Delete</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. SCREEN: PROFILE -->
+    <section id="screen-profile" class="screen-frame">
+      <div class="screen-header">
+        <div style="font-weight: 700;">Screen 12: User Profile &amp; Security Management</div>
+        <a href="http://localhost:3000/profile" target="_blank" class="btn btn-primary" style="text-decoration: none;">Open Live Profile &rarr;</a>
+      </div>
+      <div class="screen-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 14px; padding: 1.5rem;">
+            <div style="font-weight: 800; font-size: 1.1rem; color: white; margin-bottom: 1rem;">Profile Credentials</div>
+            <div style="margin-bottom: 1rem;">
+              <label style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 0.25rem;">FULL NAME</label>
+              <input type="text" value="Mounika Reddy" style="width: 100%; padding: 0.5rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 6px; color: white; font-size: 0.8rem;" />
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 0.25rem;">EMAIL ADDRESS</label>
+              <input type="email" disabled value="mounika@dreamhome.ai" style="width: 100%; padding: 0.5rem 0.75rem; background: #111620; border: 1px solid #202735; border-radius: 6px; color: #64748b; font-size: 0.8rem;" />
+            </div>
+            <div style="margin-bottom: 1.25rem;">
+              <label style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 0.25rem;">MOBILE PHONE</label>
+              <input type="tel" value="+91 98450 12345" style="width: 100%; padding: 0.5rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 6px; color: white; font-size: 0.8rem;" />
+            </div>
+            <button class="btn btn-primary" style="width: 100%;">Save Profile Changes</button>
+          </div>
+
+          <div style="background: #161c26; border: 1px solid #242e3f; border-radius: 14px; padding: 1.5rem;">
+            <div style="font-weight: 800; font-size: 1.1rem; color: white; margin-bottom: 1rem;">Change Password</div>
+            <div style="margin-bottom: 1rem;">
+              <label style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 0.25rem;">CURRENT PASSWORD</label>
+              <input type="password" value="••••••••••••" style="width: 100%; padding: 0.5rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 6px; color: white; font-size: 0.8rem;" />
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 0.25rem;">NEW PASSWORD</label>
+              <input type="password" placeholder="Min 6 characters" style="width: 100%; padding: 0.5rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 6px; color: white; font-size: 0.8rem;" />
+            </div>
+            <div style="margin-bottom: 1.25rem;">
+              <label style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 0.25rem;">CONFIRM PASSWORD</label>
+              <input type="password" placeholder="Re-enter new password" style="width: 100%; padding: 0.5rem 0.75rem; background: #181c24; border: 1px solid #28303f; border-radius: 6px; color: white; font-size: 0.8rem;" />
+            </div>
+            <button class="btn btn-secondary" style="width: 100%;">Update Password</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showScreen(screenId) {
+      // Hide all frames
+      const frames = document.querySelectorAll('.screen-frame');
+      frames.forEach(f => f.classList.remove('visible'));
+
+      // Show selected frame
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add('visible');
+      }
+
+      // Update pill buttons
+      const buttons = document.querySelectorAll('.screen-btn');
+      buttons.forEach(b => {
+        const attr = b.getAttribute('onclick');
+        if (attr && attr.includes(screenId)) {
+          b.classList.add('active');
+        } else if (attr) {
+          b.classList.remove('active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Attach interactivity to selectable cards and pill tabs
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.selectable-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const parent = this.parentElement;
+          if (parent) {
+            parent.querySelectorAll('.selectable-card').forEach(c => c.classList.remove('selected'));
+          }
+          this.classList.add('selected');
+        });
+      });
+
+      document.querySelectorAll('.pill-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          const parent = this.parentElement;
+          if (parent) {
+            parent.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
+          }
+          this.classList.add('active');
+        });
+      });
+
+      // Check URL hash if present
+      if (window.location.hash) {
+        const hashId = window.location.hash.replace('#', '');
+        if (document.getElementById(hashId)) {
+          showScreen(hashId);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+

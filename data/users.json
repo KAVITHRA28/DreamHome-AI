@@ -1,0 +1,50 @@
+[
+  {
+    "id": "usr_1793719327057_e60a3c00",
+    "name": "Mounika Reddy",
+    "email": "mounika@dreamhome.ai",
+    "mobile": "+91 98450 99999",
+    "role": "homeowner",
+    "passwordHash": "363e25970e0572a1639c6d232c99b9b3ed50f3f9d00f031f3455fdbf505cd8a5d26f16a4aa8d994491ec441ce3450bddde5c68d64e881189e919b511b39a3b7f",
+    "salt": "7397e6e4da3b1a8b11a53f257d2ee4e0",
+    "createdAt": "2026-11-03T15:22:07.057Z"
+  },
+  {
+    "id": "usr_1793719327066_3a209166",
+    "name": "Ar. Rahul Verma",
+    "email": "ar.rahul@studiodesign.in",
+    "mobile": "+91 99012 34567",
+    "role": "architect",
+    "passwordHash": "1ee985cc149070f8ec8f432c0435fd502b48409180d8671d48a3da080baf296ceb2f5a2e4c271fc565c4f2cf7ff2fe5224b2defbc88e91faf0bc1eb379c575e2",
+    "salt": "1c3d20921c18d4b98b238a2adc48dc84",
+    "createdAt": "2026-11-03T15:22:07.066Z"
+  },
+  {
+    "id": "usr_1793719339941_fffbd168",
+    "name": "Priya Sharma",
+    "email": "priya.sharma@dreamhome.ai",
+    "mobile": "+91 98765 43210",
+    "role": "homeowner",
+    "passwordHash": "2874df7f978072b1bf0d5483ca6ee486737e8031674bf858c73d41b35957b914448ca7978f420d76395c6be16a52f75d8e0d09b5b00efa274bfc70fb9eaf6cdb",
+    "salt": "b82eec2792c23b4680d6103ccd8a169a",
+    "createdAt": "2026-11-03T15:22:19.941Z"
+  },
+  {
+    "id": "usr_1793719374765_01846f99",
+    "name": "Mounika Reddy",
+    "email": "mounika.google@dreamhome.ai",
+    "role": "homeowner",
+    "passwordHash": "24b7a5cf4429102248119f866579e425f0924878a4cc740c041b746d08f8a4a66dcb6716e41e2738c8827c8098a49663962c3b0e3fea9ad691a5e1898e391d3d",
+    "salt": "5594917b1b7d6484d055f5715cc07fe1",
+    "createdAt": "2026-11-03T15:22:54.765Z"
+  },
+  {
+    "id": "usr_1793719520550_03809415",
+    "name": "Mounika Reddy",
+    "email": "mounika.reddy@gmail.com",
+    "role": "homeowner",
+    "passwordHash": "bfc8efe3ab218516ad32442e960ea9b3cd0781a0c7426434eb162ca8f6783c1c53c34bb3c7036a728793a283d4aa013d74530e37cb544ae2a928d7cd052f3631",
+    "salt": "b6bcd80b0c28207d32060d2fb43edd75",
+    "createdAt": "2026-11-03T15:25:20.550Z"
+  }
+]

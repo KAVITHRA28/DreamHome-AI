@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome AI — Stage 2: Dynamic Architectural Engine & Blueprint Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-50: #eef2ff;
+      --primary-100: #e0e7ff;
+      --primary-400: #818cf8;
+      --primary-500: #6366f1;
+      --primary-600: #4f46e5;
+      --primary-700: #4338ca;
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --accent-600: #d97706;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --slate-950: #080d1a;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --rose-400: #f87171;
+      --rose-500: #ef4444;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+
+      /* Room Blueprint CAD Fills */
+      --cad-living: rgba(56, 189, 248, 0.16);
+      --cad-living-border: #0284c7;
+      --cad-bed: rgba(167, 139, 250, 0.18);
+      --cad-bed-border: #7c3aed;
+      --cad-kitchen: rgba(245, 158, 11, 0.18);
+      --cad-kitchen-border: #d97706;
+      --cad-bath: rgba(6, 182, 212, 0.22);
+      --cad-bath-border: #0891b2;
+      --cad-pooja: rgba(249, 115, 22, 0.22);
+      --cad-pooja-border: #ea580c;
+      --cad-balcony: rgba(34, 197, 94, 0.18);
+      --cad-balcony-border: #16a34a;
+      --cad-parking: rgba(100, 116, 139, 0.22);
+      --cad-parking-border: #475569;
+      --cad-stair: rgba(236, 72, 153, 0.18);
+      --cad-stair-border: #db2777;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--slate-950);
+      color: var(--slate-50);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Sticky Header */
+    .top-header {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-800);
+      padding: 0.75rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .stage-badge {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      box-shadow: 0 0 16px rgba(79, 70, 229, 0.4);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 42px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.875rem;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-600);
+      color: white;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--primary-500);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-accent:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--slate-800);
+      color: var(--slate-200);
+      border-color: var(--slate-700);
+    }
+    .btn-secondary:hover {
+      background: var(--slate-700);
+      color: white;
+    }
+
+    /* Sub-nav Tabs */
+    .module-tabs {
+      background: var(--slate-900);
+      border-bottom: 1px solid var(--slate-800);
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.5rem 1.75rem;
+      overflow-x: auto;
+    }
+    .module-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--slate-400);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .module-tab-btn:hover {
+      color: var(--slate-200);
+      background: var(--slate-800);
+    }
+    .module-tab-btn.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--primary-500);
+      color: var(--primary-100);
+    }
+
+    /* Main Grid Viewport */
+    .app-container {
+      flex: 1;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 3rem 1.75rem;
+      display: grid;
+      grid-template-columns: 360px 1fr 380px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1380px) {
+      .app-container {
+        grid-template-columns: 340px 1fr;
+      }
+      .right-panel {
+        grid-column: span 2;
+      }
+    }
+    @media (max-width: 980px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+      .right-panel {
+        grid-column: span 1;
+      }
+    }
+
+    /* Card Panels */
+    .panel-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--slate-800);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--slate-800);
+    }
+    .panel-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-300);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    input[type="range"] {
+      flex: 1;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--slate-700);
+      accent-color: var(--primary-500);
+      cursor: pointer;
+    }
+    .range-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary-400);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--slate-900);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-800);
+      gap: 2px;
+    }
+    .segmented-btn {
+      background: transparent;
+      border: none;
+      color: var(--slate-400);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.45rem 0.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .segmented-btn.active {
+      background: var(--primary-600);
+      color: white;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Center Blueprint Studio Viewport */
+    .center-studio {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .blueprint-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--slate-800);
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+    }
+
+    .pill-group {
+      display: flex;
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .pill-opt {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      color: var(--slate-400);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+    .pill-opt.active {
+      background: var(--primary-600);
+      color: white;
+    }
+
+    .blueprint-stage {
+      background: #060a14;
+      border: 1px solid var(--slate-800);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+    }
+
+    .cad-canvas {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+    }
+
+    /* Blueprint Layer Toggles */
+    .layer-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .layer-chip {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-700);
+      color: var(--slate-300);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      user-select: none;
+    }
+    .layer-chip.active {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--emerald-500);
+      color: var(--emerald-400);
+    }
+
+    /* Room Inspector Popover / Details */
+    .room-inspector-bar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--slate-700);
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      font-size: 0.8125rem;
+    }
+    .room-inspector-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    /* Metric Cards Grid */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+    .stat-card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+    }
+    .stat-lbl {
+      font-size: 0.6875rem;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.15rem;
+    }
+
+    /* Right Panel: Cost, Parking, Feasibility */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cost-hero {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.8), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 16px;
+      padding: 1.25rem;
+      position: relative;
+    }
+    .cost-main-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 0.25rem 0;
+    }
+
+    /* Breakdown Bar */
+    .cost-progress-track {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--slate-800);
+      display: flex;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+    .cost-seg-struct { width: 48%; background: #6366f1; }
+    .cost-seg-finish { width: 28%; background: #38bdf8; }
+    .cost-seg-mech { width: 14%; background: #f59e0b; }
+    .cost-seg-other { width: 10%; background: #10b981; }
+
+    /* BOQ Material Table */
+    .boq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .boq-table th {
+      text-align: left;
+      color: var(--slate-400);
+      padding: 0.4rem 0.2rem;
+      border-bottom: 1px solid var(--slate-800);
+      font-weight: 600;
+    }
+    .boq-table td {
+      padding: 0.45rem 0.2rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      color: var(--slate-200);
+    }
+    .boq-table td.qty {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--accent-400);
+      text-align: right;
+    }
+
+    /* Parking Simulator Widget */
+    .parking-box {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .parking-fit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .fit-pass {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--emerald-500);
+      color: var(--emerald-400);
+    }
+    .fit-warn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--accent-500);
+      color: var(--accent-400);
+    }
+
+    /* 3D Isometric View Container */
+    .iso-view-card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* Modals & Print Overrides */
+    @media print {
+      body { background: white !important; color: black !important; }
+      .top-header, .module-tabs, .left-controls, .blueprint-toolbar, .layer-pills, .btn { display: none !important; }
+      .app-container { display: block !important; padding: 0 !important; }
+      .center-studio { width: 100% !important; }
+      .blueprint-stage { background: white !important; border: none !important; }
+      .panel-card, .cost-hero { background: white !important; color: black !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+      .stat-num, .cost-main-val { color: black !important; }
+      text { fill: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <div class="stage-badge">STAGE 2</div>
+      <div class="brand-title">
+        <span>DreamHome AI</span>
+        <span style="font-size: 0.8125rem; font-weight: normal; color: var(--slate-400);">Architectural Studio Engine</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="stage_1_wireframe_prototype.html" class="btn btn-secondary" style="font-size: 0.8125rem;">
+        <span>&larr; Stage 1 Wireframes</span>
+      </a>
+      <button class="btn btn-secondary" onclick="loadSamplePreset(30, 40, 'East', 'bengaluru')">
+        <span>⚡ 30×40 Bengaluru</span>
+      </button>
+      <button class="btn btn-secondary" onclick="loadSamplePreset(40, 60, 'North', 'hyderabad')">
+        <span>⚡ 40×60 Hyderabad</span>
+      </button>
+      <button class="btn btn-accent" onclick="window.print()">
+        <span>📄 Export Client Dossier</span>
+      </button>
+      <a href="stage_3_customizer_and_3d_studio.html" class="btn btn-secondary" style="font-size: 0.8125rem;">
+        <span>Stage 3</span>
+      </a>
+      <a href="stage_4_master_studio_and_walkthrough.html" class="btn btn-primary" style="background: linear-gradient(135deg, #f59e0b, #ec4899); font-weight: 700;">
+        <span>🚀 Launch Stage 4 &rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Module Navigation Tabs -->
+  <nav class="module-tabs">
+    <button class="module-tab-btn active" onclick="switchView('studio')">📐 1. Dynamic 2D Blueprint Engine</button>
+    <button class="module-tab-btn" onclick="switchView('parking')">🚗 2. Real-Time Vehicle Clearance</button>
+    <button class="module-tab-btn" onclick="switchView('cost')">💰 3. Q4 2026 City Cost & BOQ</button>
+    <button class="module-tab-btn" onclick="switchView('iso')">🏢 4. 2.5D Isometric Massing</button>
+    <button class="module-tab-btn" onclick="switchView('bylaws')">📜 5. Municipal Setbacks & FAR</button>
+  </nav>
+
+  <!-- Main 3-Column Interactive Workspace -->
+  <main class="app-container">
+
+    <!-- LEFT COLUMN: Live Parameter Controls -->
+    <aside class="left-controls panel-card">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>⚙️</span>
+          <span>Plot & Program Controls</span>
+        </div>
+        <button class="btn btn-secondary" style="min-height: 28px; padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="resetToSmartDefaults()">
+          Reset
+        </button>
+      </div>
+
+      <!-- Dimension Controls -->
+      <div class="form-group">
+        <div class="form-label">
+          <span>Plot Width (Frontage)</span>
+          <span id="lblWidth" class="range-val">30 ft</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="inputWidth" min="20" max="60" step="1" value="30" oninput="updatePlotDimensions()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>Plot Depth (Length)</span>
+          <span id="lblDepth" class="range-val">40 ft</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="inputDepth" min="30" max="80" step="1" value="40" oninput="updatePlotDimensions()" />
+        </div>
+      </div>
+
+      <!-- Road Facing Direction -->
+      <div class="form-group">
+        <div class="form-label">Main Road Facing Direction</div>
+        <div class="segmented-control" id="facingControl">
+          <button class="segmented-btn active" onclick="setFacing('East')">🌅 East</button>
+          <button class="segmented-btn" onclick="setFacing('North')">☀️ North</button>
+          <button class="segmented-btn" onclick="setFacing('West')">🌄 West</button>
+          <button class="segmented-btn" onclick="setFacing('South')">🌞 South</button>
+        </div>
+      </div>
+
+      <!-- Floors -->
+      <div class="form-group">
+        <div class="form-label">Building Configuration</div>
+        <div class="segmented-control" style="grid-template-columns: repeat(3, 1fr);" id="floorControl">
+          <button class="segmented-btn" onclick="setFloors(1)">Ground Only</button>
+          <button class="segmented-btn active" onclick="setFloors(2)">G+1 Duplex</button>
+          <button class="segmented-btn" onclick="setFloors(3)">G+2 Triplex</button>
+        </div>
+      </div>
+
+      <!-- BHK Requirement -->
+      <div class="form-group">
+        <div class="form-label">BHK Specification</div>
+        <div class="segmented-control" id="bhkControl">
+          <button class="segmented-btn" onclick="setBHK('1BHK')">1 BHK</button>
+          <button class="segmented-btn" onclick="setBHK('2BHK')">2 BHK</button>
+          <button class="segmented-btn active" onclick="setBHK('3BHK')">3 BHK</button>
+          <button class="segmented-btn" onclick="setBHK('4BHK')">4 BHK</button>
+        </div>
+      </div>
+
+      <!-- Special Amenities Toggles -->
+      <div class="form-group">
+        <div class="form-label">Special Rooms & Features</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--slate-300); cursor: pointer;">
+            <input type="checkbox" id="chkPooja" checked onchange="toggleFeature()" />
+            <span>🪔 Pooja Room</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--slate-300); cursor: pointer;">
+            <input type="checkbox" id="chkStudy" checked onchange="toggleFeature()" />
+            <span>💻 WFH Study</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--slate-300); cursor: pointer;">
+            <input type="checkbox" id="chkBalcony" checked onchange="toggleFeature()" />
+            <span>🌿 Balcony Deck</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--slate-300); cursor: pointer;">
+            <input type="checkbox" id="chkUtility" checked onchange="toggleFeature()" />
+            <span>🧺 Wash Utility</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- City Metro Selector -->
+      <div class="form-group" style="margin-top: 1.25rem;">
+        <div class="form-label">Target Metro City (Rate Index)</div>
+        <select id="selectCity" class="btn btn-secondary" style="width: 100%; text-align: left;" onchange="updateCityAndCost()">
+          <option value="bengaluru">Bengaluru (BBMP Bylaws @ ₹2,200/sqft)</option>
+          <option value="hyderabad">Hyderabad (GHMC Bylaws @ ₹2,100/sqft)</option>
+          <option value="chennai">Chennai (CMDA Bylaws @ ₹2,150/sqft)</option>
+          <option value="pune">Pune (PMC Bylaws @ ₹2,250/sqft)</option>
+          <option value="mumbai">Mumbai MMR (MCGM Bylaws @ ₹2,650/sqft)</option>
+          <option value="delhi_ncr">Delhi NCR (DDA Bylaws @ ₹2,200/sqft)</option>
+        </select>
+      </div>
+
+      <!-- Construction Quality Grade -->
+      <div class="form-group">
+        <div class="form-label">Material & Finish Grade</div>
+        <div class="segmented-control" style="grid-template-columns: repeat(3, 1fr);" id="gradeControl">
+          <button class="segmented-btn" onclick="setGrade('basic')">Basic</button>
+          <button class="segmented-btn active" onclick="setGrade('standard')">Standard</button>
+          <button class="segmented-btn" onclick="setGrade('premium')">Premium</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- CENTER COLUMN: Interactive 2D Blueprint CAD Canvas -->
+    <section class="center-studio">
+      
+      <!-- Studio Toolbar -->
+      <div class="blueprint-toolbar">
+        <!-- 3 Design Alternatives -->
+        <div class="pill-group" id="optionSelector">
+          <button class="pill-opt active" onclick="setDesignOption(1)">Opt 1: Balanced Duplex</button>
+          <button class="pill-opt" onclick="setDesignOption(2)">Opt 2: Spacious Hall</button>
+          <button class="pill-opt" onclick="setDesignOption(3)">Opt 3: Strict Vastu</button>
+        </div>
+
+        <!-- Floor Switcher -->
+        <div class="pill-group" id="floorSelector">
+          <button class="pill-opt active" onclick="setActiveFloor('ground')">Ground Floor</button>
+          <button class="pill-opt" onclick="setActiveFloor('first')">First Floor</button>
+          <button class="pill-opt" onclick="setActiveFloor('terrace')">Terrace</button>
+        </div>
+
+        <!-- Vastu / Direction Tag -->
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--rose-400); display: flex; align-items: center; gap: 0.35rem; font-weight: 700;">
+          <span>🧭</span>
+          <span id="compassLabel">EAST FACING ROAD</span>
+        </div>
+      </div>
+
+      <!-- The Blueprint Stage & Interactive SVG Canvas -->
+      <div class="blueprint-stage">
+        
+        <svg id="blueprintSvg" class="cad-canvas" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+          <!-- Dynamic Blueprint rendered via Javascript engine below -->
+        </svg>
+
+        <!-- Layer Toggles -->
+        <div class="layer-pills">
+          <div class="layer-chip active" id="chipDim" onclick="toggleLayer('dimensions')">📏 Dimensions</div>
+          <div class="layer-chip active" id="chipFurn" onclick="toggleLayer('furniture')">🛋️ Fixtures & Swing</div>
+          <div class="layer-chip active" id="chipVastu" onclick="toggleLayer('vastu')">☸️ Vastu Overlay</div>
+          <div class="layer-chip active" id="chipCol" onclick="toggleLayer('columns')">🏛️ RCC Columns</div>
+          <div class="layer-chip active" id="chipVent" onclick="toggleLayer('ventilation')">💨 Sunlight & Air</div>
+        </div>
+
+      </div>
+
+      <!-- Room Inspector Bar -->
+      <div class="room-inspector-bar" id="roomInspector">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-size: 1.25rem;" id="inspectIcon">🛋️</span>
+          <div>
+            <div style="font-weight: 700; color: white;" id="inspectName">Living & Dining Hall</div>
+            <div style="font-size: 0.75rem; color: var(--slate-400);" id="inspectDesc">Spacious foyer entry with cross-ventilation windows</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="room-inspector-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;" id="inspectDim">
+            16′-6″ × 14′-0″ (231 sq ft)
+          </div>
+          <div class="room-inspector-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399;" id="inspectVastu">
+            Vastu: Ishanya / North-East
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-num" id="statPlotArea">1,200 sq ft</div>
+          <div class="stat-lbl">Plot Area</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statGroundFootprint">880 sq ft</div>
+          <div class="stat-lbl">Ground Footprint</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTotalBuiltUp">1,760 sq ft</div>
+          <div class="stat-lbl">Total Built-Up Area</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color: var(--emerald-400);" id="statVastuScore">94/100</div>
+          <div class="stat-lbl">Architectural Score</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: Cost Intelligence, Parking Fit & AI Feasibility -->
+    <aside class="right-panel">
+
+      <!-- Construction Cost Engine -->
+      <div class="cost-hero">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-400); text-transform: uppercase;">
+            💰 Q4 2026 City Cost Estimate
+          </span>
+          <span style="font-size: 0.75rem; color: var(--slate-400);" id="costCityTag">Bengaluru Standard</span>
+        </div>
+
+        <div class="cost-main-val" id="costRangeText">₹36.5L – ₹41.2L</div>
+        <div style="font-size: 0.75rem; color: var(--slate-300);">
+          Expected Median: <strong style="color: white;" id="costMedianText">₹38.7 Lakhs</strong> (@ ₹2,200/sq ft)
+        </div>
+
+        <!-- Breakdown Progress Bar -->
+        <div class="cost-progress-track">
+          <div class="cost-seg-struct" title="Structure: 48%"></div>
+          <div class="cost-seg-finish" title="Finishes: 28%"></div>
+          <div class="cost-seg-mech" title="MEP Services: 14%"></div>
+          <div class="cost-seg-other" title="Contingency & Approvals: 10%"></div>
+        </div>
+
+        <!-- Material Estimation (BOQ) -->
+        <div style="margin-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 0.75rem;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: white; display: flex; justify-content: space-between;">
+            <span>Estimated Raw Materials (BOQ)</span>
+            <span style="color: var(--slate-400); font-size: 0.7rem;">Verified Index</span>
+          </div>
+
+          <table class="boq-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Standard Grade</th>
+                <th style="text-align: right;">Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cement</td>
+                <td>Ultratech / ACC 53 Grade</td>
+                <td class="qty" id="boqCement">~920 Bags</td>
+              </tr>
+              <tr>
+                <td>TMT Steel</td>
+                <td>Tata Tiscon Fe550D</td>
+                <td class="qty" id="boqSteel">~4.1 Tons</td>
+              </tr>
+              <tr>
+                <td>M-Sand / Sand</td>
+                <td>Zone-II Plastering Grade</td>
+                <td class="qty" id="boqSand">~3,150 cu ft</td>
+              </tr>
+              <tr>
+                <td>Aggregates</td>
+                <td>20mm Granite Metal</td>
+                <td class="qty" id="boqAgg">~2,100 cu ft</td>
+              </tr>
+              <tr>
+                <td>Red Bricks / Blocks</td>
+                <td>6" Solid Concrete Blocks</td>
+                <td class="qty" id="boqBricks">~9,800 Pcs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Parking Fit Checker Widget -->
+      <div class="panel-card parking-box">
+        <div class="panel-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+          <div class="panel-title">
+            <span>🚗</span>
+            <span>Driveway Clearance</span>
+          </div>
+          <span class="parking-fit-badge fit-pass" id="parkingBadge">✓ CLEAR PASS</span>
+        </div>
+
+        <div style="font-size: 0.75rem; color: var(--slate-300); margin-bottom: 0.75rem;">
+          Tested for <strong>Tata Nexon / Hyundai Creta (Compact SUV)</strong> + 2 Bikes
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.75rem;">
+          <div style="background: var(--slate-950); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--slate-800);">
+            <div style="color: var(--slate-400); font-size: 0.6875rem;">Driver Door Arc:</div>
+            <div style="color: var(--emerald-400); font-weight: 700; font-family: 'JetBrains Mono';" id="doorClearanceVal">+2.4 ft Free</div>
+          </div>
+          <div style="background: var(--slate-950); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--slate-800);">
+            <div style="color: var(--slate-400); font-size: 0.6875rem;">Gate Turning Radius:</div>
+            <div style="color: var(--emerald-400); font-weight: 700; font-family: 'JetBrains Mono';" id="turningRadiusVal">13.2 ft Safe</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 0.75rem; font-size: 0.75rem; color: var(--emerald-300); display: flex; align-items: center; gap: 0.35rem;">
+          <span>⚡</span>
+          <span>15A EV wall-box socket pre-wired to DB</span>
+        </div>
+      </div>
+
+      <!-- AI Feasibility & Municipal Bylaw Shield -->
+      <div class="panel-card">
+        <div class="panel-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+          <div class="panel-title">
+            <span>🏛️</span>
+            <span>Municipal Sanction Checks</span>
+          </div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--emerald-400);">100% PASS</span>
+        </div>
+
+        <ul style="font-size: 0.75rem; color: var(--slate-300); display: flex; flex-direction: column; gap: 0.5rem; line-height: 1.6; padding-left: 1.1rem;">
+          <li><strong>Front Setback:</strong> 3.5 ft (Complies with BBMP/GHMC norms)</li>
+          <li><strong>Rear & Side Setbacks:</strong> 2.5 ft clear for ventilation shafts</li>
+          <li><strong>Rainwater Harvesting:</strong> 4,000L sump provision in NW</li>
+          <li><strong>Staircase Width:</strong> 3.25 ft clear with anti-skid risers</li>
+        </ul>
+      </div>
+
+      <!-- 2.5D Isometric Massing Preview -->
+      <div class="iso-view-card">
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.5rem;">
+          Isometric Structural Massing Preview
+        </div>
+        <svg viewBox="0 0 240 130" style="width: 100%; max-width: 220px; height: auto;">
+          <!-- Simple Isometric House 3D Wireframe -->
+          <!-- Ground Plinth -->
+          <polygon points="120,20 200,60 120,100 40,60" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+          <!-- Ground Block -->
+          <polygon points="40,60 120,100 120,115 40,75" fill="#0f172a" stroke="#6366f1" stroke-width="1.5" />
+          <polygon points="120,100 200,60 200,75 120,115" fill="#090d16" stroke="#6366f1" stroke-width="1.5" />
+          
+          <!-- First Floor Block -->
+          <polygon points="120,35 185,67 120,100 55,67" fill="#2e3856" stroke="#38bdf8" stroke-width="1.5" />
+          <polygon points="55,67 120,100 120,70 55,37" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+          <polygon points="120,100 185,67 185,37 120,70" fill="#161f38" stroke="#38bdf8" stroke-width="1.5" />
+
+          <!-- Parapet / Terrace Roof -->
+          <polygon points="120,10 170,35 120,60 70,35" fill="#312e81" stroke="#f59e0b" stroke-width="1.5" />
+
+          <!-- Balcony Projection -->
+          <polygon points="70,75 105,92 105,97 70,80" fill="#16a34a" fill-opacity="0.4" stroke="#22c55e" stroke-width="1.2" />
+
+          <text x="120" y="125" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="'JetBrains Mono'">G+1 ELEVATION SCHEMATIC</text>
+        </svg>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <script>
+    // State Model for Stage 2
+    const state = {
+      width: 30,
+      depth: 40,
+      facing: 'East',
+      floors: 2,
+      bhk: '3BHK',
+      city: 'bengaluru',
+      grade: 'standard',
+      activeOption: 1,
+      activeFloor: 'ground',
+      features: {
+        pooja: true,
+        study: true,
+        balcony: true,
+        utility: true
+      },
+      layers: {
+        dimensions: true,
+        furniture: true,
+        vastu: true,
+        columns: true,
+        ventilation: true
+      }
+    };
+
+    // City Cost Rates (Q4 2026)
+    const CITY_RATES = {
+      bengaluru: { name: 'Bengaluru', basic: 1800, standard: 2200, premium: 2900, setbackF: 3.5, setbackR: 2.5 },
+      hyderabad: { name: 'Hyderabad', basic: 1720, standard: 2100, premium: 2750, setbackF: 3.5, setbackR: 2.5 },
+      chennai: { name: 'Chennai', basic: 1750, standard: 2150, premium: 2850, setbackF: 3.5, setbackR: 2.5 },
+      pune: { name: 'Pune', basic: 1850, standard: 2250, premium: 2950, setbackF: 3.5, setbackR: 2.5 },
+      mumbai: { name: 'Mumbai MMR', basic: 2150, standard: 2650, premium: 3600, setbackF: 4.0, setbackR: 3.0 },
+      delhi_ncr: { name: 'Delhi NCR', basic: 1800, standard: 2200, premium: 2950, setbackF: 3.5, setbackR: 2.5 },
+    };
+
+    // Initialize application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+
+    function updatePlotDimensions() {
+      state.width = parseInt(document.getElementById('inputWidth').value, 10);
+      state.depth = parseInt(document.getElementById('inputDepth').value, 10);
+      document.getElementById('lblWidth').textContent = state.width + ' ft';
+      document.getElementById('lblDepth').textContent = state.depth + ' ft';
+      renderAll();
+    }
+
+    function setFacing(dir) {
+      state.facing = dir;
+      const btns = document.querySelectorAll('#facingControl .segmented-btn');
+      btns.forEach(b => {
+        b.classList.toggle('active', b.textContent.includes(dir));
+      });
+      document.getElementById('compassLabel').textContent = `${dir.toUpperCase()} FACING ROAD`;
+      renderAll();
+    }
+
+    function setFloors(n) {
+      state.floors = n;
+      const btns = document.querySelectorAll('#floorControl .segmented-btn');
+      btns.forEach((b, idx) => b.classList.toggle('active', idx === (n - 1)));
+      renderAll();
+    }
+
+    function setBHK(bhk) {
+      state.bhk = bhk;
+      const btns = document.querySelectorAll('#bhkControl .segmented-btn');
+      btns.forEach(b => b.classList.toggle('active', b.textContent.includes(bhk)));
+      renderAll();
+    }
+
+    function setGrade(grade) {
+      state.grade = grade;
+      const btns = document.querySelectorAll('#gradeControl .segmented-btn');
+      btns.forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === grade));
+      renderAll();
+    }
+
+    function updateCityAndCost() {
+      state.city = document.getElementById('selectCity').value;
+      renderAll();
+    }
+
+    function toggleFeature() {
+      state.features.pooja = document.getElementById('chkPooja').checked;
+      state.features.study = document.getElementById('chkStudy').checked;
+      state.features.balcony = document.getElementById('chkBalcony').checked;
+      state.features.utility = document.getElementById('chkUtility').checked;
+      renderAll();
+    }
+
+    function setDesignOption(opt) {
+      state.activeOption = opt;
+      const btns = document.querySelectorAll('#optionSelector .pill-opt');
+      btns.forEach((b, idx) => b.classList.toggle('active', idx === (opt - 1)));
+      renderAll();
+    }
+
+    function setActiveFloor(flr) {
+      state.activeFloor = flr;
+      const btns = document.querySelectorAll('#floorSelector .pill-opt');
+      btns.forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(flr)));
+      renderAll();
+    }
+
+    function toggleLayer(layerName) {
+      state.layers[layerName] = !state.layers[layerName];
+      const chipMap = {
+        dimensions: 'chipDim',
+        furniture: 'chipFurn',
+        vastu: 'chipVastu',
+        columns: 'chipCol',
+        ventilation: 'chipVent'
+      };
+      const chip = document.getElementById(chipMap[layerName]);
+      if (chip) chip.classList.toggle('active', state.layers[layerName]);
+      renderAll();
+    }
+
+    function loadSamplePreset(w, d, facing, city) {
+      document.getElementById('inputWidth').value = w;
+      document.getElementById('inputDepth').value = d;
+      document.getElementById('selectCity').value = city;
+      setFacing(facing);
+      state.width = w;
+      state.depth = d;
+      state.city = city;
+      document.getElementById('lblWidth').textContent = w + ' ft';
+      document.getElementById('lblDepth').textContent = d + ' ft';
+      renderAll();
+    }
+
+    function resetToSmartDefaults() {
+      loadSamplePreset(30, 40, 'East', 'bengaluru');
+      setFloors(2);
+      setBHK('3BHK');
+      setGrade('standard');
+      setDesignOption(1);
+    }
+
+    function switchView(tabKey) {
+      const tabs = document.querySelectorAll('.module-tab-btn');
+      tabs.forEach(t => t.classList.toggle('active', t.getAttribute('onclick').includes(tabKey)));
+      if (tabKey === 'cost') {
+        const el = document.querySelector('.cost-hero');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (tabKey === 'parking') {
+        const el = document.querySelector('.parking-box');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Inspect room details on hover/click
+    function inspectRoom(name, desc, dim, vastu, icon) {
+      document.getElementById('inspectName').textContent = name;
+      document.getElementById('inspectDesc').textContent = desc;
+      document.getElementById('inspectDim').textContent = dim;
+      document.getElementById('inspectVastu').textContent = 'Vastu: ' + vastu;
+      document.getElementById('inspectIcon').textContent = icon;
+    }
+
+    // Core Calculation & SVG Rendering Engine
+    function renderAll() {
+      const plotArea = state.width * state.depth;
+      const cityInfo = CITY_RATES[state.city] || CITY_RATES.bengaluru;
+
+      // Setback calculation
+      const setbackFront = cityInfo.setbackF;
+      const setbackRear = cityInfo.setbackR;
+      const setbackSides = 2.5;
+
+      const buildWidth = Math.max(12, state.width - (setbackSides * 2));
+      const buildDepth = Math.max(16, state.depth - (setbackFront + setbackRear));
+      const groundFootprint = Math.round(buildWidth * buildDepth);
+      const totalBuiltUp = groundFootprint * state.floors;
+
+      // Update stat cards
+      document.getElementById('statPlotArea').textContent = plotArea.toLocaleString() + ' sq ft';
+      document.getElementById('statGroundFootprint').textContent = groundFootprint.toLocaleString() + ' sq ft';
+      document.getElementById('statTotalBuiltUp').textContent = totalBuiltUp.toLocaleString() + ' sq ft';
+
+      // Cost Calculation
+      const rate = cityInfo[state.grade];
+      const medianCost = (totalBuiltUp * rate) / 100000; // in Lakhs
+      const minCost = medianCost * 0.94;
+      const maxCost = medianCost * 1.07;
+
+      document.getElementById('costRangeText').textContent = `₹${minCost.toFixed(1)}L – ₹${maxCost.toFixed(1)}L`;
+      document.getElementById('costMedianText').textContent = `₹${medianCost.toFixed(1)} Lakhs`;
+      document.getElementById('costCityTag').textContent = `${cityInfo.name} (${state.grade.toUpperCase()})`;
+
+      // BOQ Calculations
+      const cementBags = Math.round(totalBuiltUp * 0.44);
+      const steelTons = (totalBuiltUp * 0.0024).toFixed(1);
+      const sandCuFt = Math.round(totalBuiltUp * 1.8);
+      const aggCuFt = Math.round(totalBuiltUp * 1.2);
+      const bricksCount = Math.round(totalBuiltUp * 5.6);
+
+      document.getElementById('boqCement').textContent = `~${cementBags.toLocaleString()} Bags`;
+      document.getElementById('boqSteel').textContent = `~${steelTons} Tons`;
+      document.getElementById('boqSand').textContent = `~${sandCuFt.toLocaleString()} cu ft`;
+      document.getElementById('boqAgg').textContent = `~${aggCuFt.toLocaleString()} cu ft`;
+      document.getElementById('boqBricks').textContent = `~${bricksCount.toLocaleString()} Pcs`;
+
+      // Parking Fit Checks
+      const porchWidth = (buildWidth * 0.42).toFixed(1);
+      const isCarTight = porchWidth < 9.5;
+      const badge = document.getElementById('parkingBadge');
+      if (isCarTight) {
+        badge.className = 'parking-fit-badge fit-warn';
+        badge.textContent = '⚠️ TIGHT DRIVEWAY';
+        document.getElementById('doorClearanceVal').textContent = '+1.4 ft (Compact only)';
+        document.getElementById('doorClearanceVal').style.color = 'var(--accent-400)';
+      } else {
+        badge.className = 'parking-fit-badge fit-pass';
+        badge.textContent = '✓ CLEAR PASS';
+        document.getElementById('doorClearanceVal').textContent = '+2.4 ft Free';
+        document.getElementById('doorClearanceVal').style.color = 'var(--emerald-400)';
+      }
+
+      // Render Architectural SVG Blueprint
+      renderSvgBlueprint(buildWidth, buildDepth);
+    }
+
+    function renderSvgBlueprint(buildW, buildD) {
+      const svg = document.getElementById('blueprintSvg');
+      svg.innerHTML = '';
+
+      const svgW = 640;
+      const svgH = 480;
+      const margin = 40;
+      const plotBoxW = svgW - margin * 2;
+      const plotBoxH = svgH - margin * 2;
+
+      // Defs (grid pattern, filters)
+      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      defs.innerHTML = `
+        <pattern id="cadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#162238" stroke-width="0.8"/>
+        </pattern>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+        </marker>
+      `;
+      svg.appendChild(defs);
+
+      // Background rects
+      const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bg.setAttribute('width', svgW);
+      bg.setAttribute('height', svgH);
+      bg.setAttribute('fill', '#060a14');
+      svg.appendChild(bg);
+
+      const gridRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      gridRect.setAttribute('width', svgW);
+      gridRect.setAttribute('height', svgH);
+      gridRect.setAttribute('fill', 'url(#cadGrid)');
+      svg.appendChild(gridRect);
+
+      // Plot boundary (dashed)
+      const plotRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      plotRect.setAttribute('x', margin);
+      plotRect.setAttribute('y', margin);
+      plotRect.setAttribute('width', plotBoxW);
+      plotRect.setAttribute('height', plotBoxH);
+      plotRect.setAttribute('fill', 'none');
+      plotRect.setAttribute('stroke', '#475569');
+      plotRect.setAttribute('stroke-dasharray', '8,5');
+      plotRect.setAttribute('stroke-width', '1.5');
+      svg.appendChild(plotRect);
+
+      // Setback garden fill
+      const gardenRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      gardenRect.setAttribute('x', margin);
+      gardenRect.setAttribute('y', margin);
+      gardenRect.setAttribute('width', plotBoxW);
+      gardenRect.setAttribute('height', plotBoxH);
+      gardenRect.setAttribute('fill', '#064e3b');
+      gardenRect.setAttribute('fill-opacity', '0.12');
+      svg.appendChild(gardenRect);
+
+      // Plinth positioning (with setbacks)
+      const setbackXPx = (2.5 / state.width) * plotBoxW;
+      const setbackYPx = (3.5 / state.depth) * plotBoxH;
+      const plinthX = margin + setbackXPx;
+      const plinthY = margin + setbackYPx;
+      const plinthW = plotBoxW - (setbackXPx * 2);
+      const plinthH = plotBoxH - (setbackYPx * 1.8);
+
+      // Main Outer 9" Plinth Wall
+      const plinth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      plinth.setAttribute('x', plinthX);
+      plinth.setAttribute('y', plinthY);
+      plinth.setAttribute('width', plinthW);
+      plinth.setAttribute('height', plinthH);
+      plinth.setAttribute('fill', '#111928');
+      plinth.setAttribute('stroke', '#6366f1');
+      plinth.setAttribute('stroke-width', '5');
+      plinth.setAttribute('rx', '4');
+      svg.appendChild(plinth);
+
+      // Vastu 9-Pada Grid (Optional Layer)
+      if (state.layers.vastu) {
+        const vastuG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        vastuG.innerHTML = `
+          <line x1="${plinthX + plinthW * 0.33}" y1="${plinthY}" x2="${plinthX + plinthW * 0.33}" y2="${plinthY + plinthH}" stroke="#ea580c" stroke-width="0.75" stroke-dasharray="3,3" stroke-opacity="0.5"/>
+          <line x1="${plinthX + plinthW * 0.66}" y1="${plinthY}" x2="${plinthX + plinthW * 0.66}" y2="${plinthY + plinthH}" stroke="#ea580c" stroke-width="0.75" stroke-dasharray="3,3" stroke-opacity="0.5"/>
+          <line x1="${plinthX}" y1="${plinthY + plinthH * 0.33}" x2="${plinthX + plinthW}" y2="${plinthY + plinthH * 0.33}" stroke="#ea580c" stroke-width="0.75" stroke-dasharray="3,3" stroke-opacity="0.5"/>
+          <line x1="${plinthX}" y1="${plinthY + plinthH * 0.66}" x2="${plinthX + plinthW}" y2="${plinthY + plinthH * 0.66}" stroke="#ea580c" stroke-width="0.75" stroke-dasharray="3,3" stroke-opacity="0.5"/>
+        `;
+        svg.appendChild(vastuG);
+      }
+
+      // Generate Rooms depending on Floor & Option
+      if (state.activeFloor === 'ground') {
+        renderGroundFloorRooms(svg, plinthX, plinthY, plinthW, plinthH);
+      } else if (state.activeFloor === 'first') {
+        renderFirstFloorRooms(svg, plinthX, plinthY, plinthW, plinthH);
+      } else {
+        renderTerraceFloor(svg, plinthX, plinthY, plinthW, plinthH);
+      }
+
+      // RCC Columns Layer
+      if (state.layers.columns) {
+        renderColumns(svg, plinthX, plinthY, plinthW, plinthH);
+      }
+
+      // Plot Dimension annotations
+      if (state.layers.dimensions) {
+        renderDimensions(svg, margin, plotBoxW, plotBoxH, plinthX, plinthY, plinthW, plinthH);
+      }
+    }
+
+    function renderGroundFloorRooms(svg, px, py, pw, ph) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+      // Room 1: Parking Bay (Left Front / NW)
+      const parkW = pw * 0.38;
+      const parkH = ph * 0.46;
+      g.appendChild(createCadRoom(
+        px, py, parkW, parkH,
+        'var(--cad-parking)', 'var(--cad-parking-border)',
+        '🚗 CAR PORCH', "10'0\" × 15'0\"",
+        () => inspectRoom('Car Porch & Driveway', 'Covered parking with direct foyer access and EV charging conduit', '10′-0″ × 15′-0″ (150 sq ft)', 'Vayu / North-West', '🚗')
+      ));
+
+      // Draw vehicle inside parking
+      if (state.layers.furniture) {
+        const car = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        car.setAttribute('x', px + parkW * 0.12);
+        car.setAttribute('y', py + parkH * 0.1);
+        car.setAttribute('width', parkW * 0.72);
+        car.setAttribute('height', parkH * 0.76);
+        car.setAttribute('rx', '8');
+        car.setAttribute('fill', '#1e293b');
+        car.setAttribute('stroke', '#64748b');
+        car.setAttribute('stroke-width', '1.2');
+        g.appendChild(car);
+      }
+
+      // Room 2: Living & Dining Hall (Right Front / NE - Ishanya)
+      const livX = px + parkW;
+      const livY = py;
+      const livW = pw - parkW;
+      const livH = ph * 0.48;
+      g.appendChild(createCadRoom(
+        livX, livY, livW, livH,
+        'var(--cad-living)', 'var(--cad-living-border)',
+        '🛋️ LIVING & DINING', "17'0\" × 15'6\"",
+        () => inspectRoom('Living & Dining Hall', 'Spacious open concept hall with ample morning light from East windows', '17′-0″ × 15′-6″ (263 sq ft)', 'Ishanya / North-East', '🛋️')
+      ));
+
+      // Room 3: Ground Floor Bedroom (Elderly Friendly, SW or West)
+      const bedW = pw * 0.48;
+      const bedH = ph * 0.54;
+      const bedY = py + parkH;
+      g.appendChild(createCadRoom(
+        px, bedY, bedW, bedH,
+        'var(--cad-bed)', 'var(--cad-bed-border)',
+        '🛏️ BEDROOM 1 (PARENTS)', "12'0\" × 14'0\"",
+        () => inspectRoom('Ground Bedroom (Parents)', 'Zero-step entrance, wheelchair-friendly door, quiet rear garden facing', '12′-0″ × 14′-0″ (168 sq ft)', 'Nairuthi / South-West', '🛏️')
+      ));
+
+      // Room 4: Kitchen (Agni / SE corner)
+      const kitchW = pw * 0.36;
+      const kitchH = ph * 0.52;
+      const kitchX = px + pw - kitchW;
+      const kitchY = py + livH;
+      g.appendChild(createCadRoom(
+        kitchX, kitchY, kitchW, kitchH,
+        'var(--cad-kitchen)', 'var(--cad-kitchen-border)',
+        '🍳 KITCHEN (AGNI)', "10'6\" × 12'0\"",
+        () => inspectRoom('Modular Kitchen', 'East-facing cooking stove orientation with dedicated utility balcony access', '10′-6″ × 12′-0″ (126 sq ft)', 'Agni / South-East', '🍳')
+      ));
+
+      // Room 5: Bath & Pooja in central spine
+      const midX = px + bedW;
+      const midW = pw - bedW - kitchW;
+      const midY = py + livH;
+      const midH = ph * 0.52;
+
+      if (state.features.pooja) {
+        // Pooja Room
+        const poojaH = midH * 0.48;
+        g.appendChild(createCadRoom(
+          midX, midY, midW, poojaH,
+          'var(--cad-pooja)', 'var(--cad-pooja-border)',
+          '🪔 POOJA', "5'0\" × 6'0\"",
+          () => inspectRoom('Pooja Room', 'Sacred quiet prayer mandir space with traditional wooden double doors', '5′-0″ × 6′-0″ (30 sq ft)', 'Ishanya orientation', '🪔')
+        ));
+
+        // Attached/Common Bath below pooja
+        g.appendChild(createCadRoom(
+          midX, midY + poojaH, midW, midH - poojaH,
+          'var(--cad-bath)', 'var(--cad-bath-border)',
+          '🚿 BATH', "5'0\" × 7'0\"",
+          () => inspectRoom('Common Bathroom', 'Dry/wet partitioned bath with non-skid flooring', '5′-0″ × 7′-0″ (35 sq ft)', 'Varuna / West', '🚿')
+        ));
+      } else {
+        // Larger common bath
+        g.appendChild(createCadRoom(
+          midX, midY, midW, midH,
+          'var(--cad-bath)', 'var(--cad-bath-border)',
+          '🚿 COMMON BATH', "6'0\" × 9'0\"",
+          () => inspectRoom('Spacious Bath', 'Full luxury shower stall & vanity unit', '6′-0″ × 9′-0″ (54 sq ft)', 'West orientation', '🚿')
+        ));
+      }
+
+      svg.appendChild(g);
+    }
+
+    function renderFirstFloorRooms(svg, px, py, pw, ph) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+      // Master Bedroom (Front Left + Balcony)
+      const mBedW = pw * 0.55;
+      const mBedH = ph * 0.58;
+      g.appendChild(createCadRoom(
+        px, py, mBedW, mBedH,
+        'var(--cad-bed)', 'var(--cad-bed-border)',
+        '👑 MASTER BEDROOM', "14'6\" × 16'0\"",
+        () => inspectRoom('Master Suite', 'Spacious master bedroom with walk-in wardrobe and attached luxury bath', '14′-6″ × 16′-0″ (232 sq ft)', 'South-West master zone', '👑')
+      ));
+
+      // Balcony sit-out
+      if (state.features.balcony) {
+        const balcH = ph * 0.22;
+        g.appendChild(createCadRoom(
+          px, py + mBedH, mBedW, balcH,
+          'var(--cad-balcony)', 'var(--cad-balcony-border)',
+          '🌿 BALCONY SIT-OUT', "14'6\" × 6'0\"",
+          () => inspectRoom('Balcony Sit-Out Deck', 'Front garden view with glass railing and planter boxes', '14′-6″ × 6′-0″ (87 sq ft)', 'North-East breeze facing', '🌿')
+        ));
+      }
+
+      // Kids Bedroom / Bed 2
+      const bed2W = pw - mBedW;
+      const bed2H = ph * 0.5;
+      g.appendChild(createCadRoom(
+        px + mBedW, py, bed2W, bed2H,
+        'var(--cad-bed)', 'var(--cad-bed-border)',
+        '🧒 BEDROOM 2 (KIDS)', "12'0\" × 13'6\"",
+        () => inspectRoom('Kids / Guest Bedroom', 'Dual study desk setup with corner wardrobe nook', '12′-0″ × 13′-6″ (162 sq ft)', 'East sunrise windows', '🧒')
+      ));
+
+      // Study / Family Lounge
+      const loungeY = py + bed2H;
+      const loungeH = ph - bed2H;
+      g.appendChild(createCadRoom(
+        px + mBedW, loungeY, bed2W, loungeH,
+        'var(--cad-stair)', 'var(--cad-stair-border)',
+        state.features.study ? '💻 WFH STUDY' : '📺 FAMILY LOUNGE', "12'0\" × 12'0\"",
+        () => inspectRoom('Study & Work Lounge', 'Acoustic-treated workspace with high-speed ethernet cabling', '12′-0″ × 12′-0″ (144 sq ft)', 'North diffused light', '💻')
+      ));
+
+      svg.appendChild(g);
+    }
+
+    function renderTerraceFloor(svg, px, py, pw, ph) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+      // Terrace Open Deck
+      const tDeck = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      tDeck.setAttribute('x', px);
+      tDeck.setAttribute('y', py);
+      tDeck.setAttribute('width', pw);
+      tDeck.setAttribute('height', ph);
+      tDeck.setAttribute('fill', '#0f172a');
+      tDeck.setAttribute('stroke', '#64748b');
+      tDeck.setAttribute('stroke-width', '3');
+      g.appendChild(tDeck);
+
+      // Solar & Water Tank Zone
+      g.appendChild(createCadRoom(
+        px + pw * 0.6, py + ph * 0.1, pw * 0.35, ph * 0.4,
+        'rgba(245, 158, 11, 0.2)', '#f59e0b',
+        '☀️ SOLAR & OH TANK', '3 kW Grid Solar + 2000L Sump',
+        () => inspectRoom('Rooftop Solar & Sump', '3 kW on-grid solar photovoltaic array with 2,000L PVC insulated overhead tank', '180 sq ft', 'South-West height zone', '☀️')
+      ));
+
+      // Terrace Garden
+      g.appendChild(createCadRoom(
+        px + pw * 0.1, py + ph * 0.5, pw * 0.45, ph * 0.4,
+        'rgba(34, 197, 94, 0.2)', '#22c55e',
+        '🌱 TERRACE ROOF GARDEN', 'Waterproofed Pavers & Seating',
+        () => inspectRoom('Terrace Roof Garden', 'Food-grade waterproofing with lightweight hydroponic planters', '240 sq ft', 'East facing sunrise sit-out', '🌱')
+      ));
+
+      svg.appendChild(g);
+    }
+
+    function createCadRoom(rx, ry, rw, rh, fill, stroke, label, dims, onHover) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.style.cursor = 'pointer';
+
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', rx);
+      rect.setAttribute('y', ry);
+      rect.setAttribute('width', rw);
+      rect.setAttribute('height', rh);
+      rect.setAttribute('fill', fill);
+      rect.setAttribute('stroke', stroke);
+      rect.setAttribute('stroke-width', '2');
+      rect.setAttribute('rx', '3');
+      rect.addEventListener('mouseenter', () => {
+        rect.setAttribute('stroke-width', '3.5');
+        rect.setAttribute('filter', 'drop-shadow(0 0 8px rgba(99, 102, 241, 0.5))');
+        if (onHover) onHover();
+      });
+      rect.addEventListener('mouseleave', () => {
+        rect.setAttribute('stroke-width', '2');
+        rect.removeAttribute('filter');
+      });
+      g.appendChild(rect);
+
+      // Label text
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', rx + rw / 2);
+      txt.setAttribute('y', ry + rh / 2 - 3);
+      txt.setAttribute('fill', '#f8fafc');
+      txt.setAttribute('font-size', '10.5');
+      txt.setAttribute('font-weight', '700');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-family', "'Plus Jakarta Sans', sans-serif");
+      txt.textContent = label;
+      g.appendChild(txt);
+
+      // Dimension Subtext
+      const dimTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      dimTxt.setAttribute('x', rx + rw / 2);
+      dimTxt.setAttribute('y', ry + rh / 2 + 13);
+      dimTxt.setAttribute('fill', '#94a3b8');
+      dimTxt.setAttribute('font-size', '8.5');
+      dimTxt.setAttribute('font-family', "'JetBrains Mono', monospace");
+      dimTxt.setAttribute('text-anchor', 'middle');
+      dimTxt.textContent = dims;
+      g.appendChild(dimTxt);
+
+      return g;
+    }
+
+    function renderColumns(svg, px, py, pw, ph) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      const colSize = 10;
+      const points = [
+        [px, py], [px + pw * 0.38, py], [px + pw, py],
+        [px, py + ph * 0.48], [px + pw * 0.38, py + ph * 0.48], [px + pw, py + ph * 0.48],
+        [px, py + ph], [px + pw * 0.5, py + ph], [px + pw, py + ph]
+      ];
+      points.forEach(([cx, cy]) => {
+        const col = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        col.setAttribute('x', cx - colSize / 2);
+        col.setAttribute('y', cy - colSize / 2);
+        col.setAttribute('width', colSize);
+        col.setAttribute('height', colSize);
+        col.setAttribute('fill', '#ef4444');
+        col.setAttribute('stroke', '#ffffff');
+        col.setAttribute('stroke-width', '1');
+        col.setAttribute('rx', '1');
+        g.appendChild(col);
+      });
+      svg.appendChild(g);
+    }
+
+    function renderDimensions(svg, m, pbw, pbh, px, py, pw, ph) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+      // Top Plot Width
+      const tTop = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tTop.setAttribute('x', m + pbw / 2);
+      tTop.setAttribute('y', m - 12);
+      tTop.setAttribute('fill', '#38bdf8');
+      tTop.setAttribute('font-size', '11');
+      tTop.setAttribute('font-family', "'JetBrains Mono', monospace");
+      tTop.setAttribute('font-weight', '700');
+      tTop.setAttribute('text-anchor', 'middle');
+      tTop.textContent = `PLOT WIDTH: ${state.width}′-0″`;
+      g.appendChild(tTop);
+
+      // Left Plot Depth
+      const tLeft = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tLeft.setAttribute('x', m - 12);
+      tLeft.setAttribute('y', m + pbh / 2);
+      tLeft.setAttribute('fill', '#38bdf8');
+      tLeft.setAttribute('font-size', '11');
+      tLeft.setAttribute('font-family', "'JetBrains Mono', monospace");
+      tLeft.setAttribute('font-weight', '700');
+      tLeft.setAttribute('text-anchor', 'middle');
+      tLeft.setAttribute('transform', `rotate(-90, ${m - 12}, ${m + pbh / 2})`);
+      tLeft.textContent = `PLOT DEPTH: ${state.depth}′-0″`;
+      g.appendChild(tLeft);
+
+      svg.appendChild(g);
+    }
+  </script>
+</body>
+</html>

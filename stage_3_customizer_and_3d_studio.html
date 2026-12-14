@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome AI — Stage 3: Interactive Room Customizer, 3D Elevation & Engineering Hand-Off</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-50: #eef2ff;
+      --primary-100: #e0e7ff;
+      --primary-400: #818cf8;
+      --primary-500: #6366f1;
+      --primary-600: #4f46e5;
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --accent-600: #d97706;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --slate-950: #060a14;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --rose-400: #f87171;
+      --rose-500: #ef4444;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --amber-400: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--slate-950);
+      color: var(--slate-50);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation */
+    .top-header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-800);
+      padding: 0.75rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .stage-badge {
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: white;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 40px;
+      padding: 0.5rem 1.15rem;
+      font-size: 0.8125rem;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-600);
+      color: white;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--primary-500);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-accent:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--slate-800);
+      color: var(--slate-200);
+      border-color: var(--slate-700);
+    }
+    .btn-secondary:hover {
+      background: var(--slate-700);
+      color: white;
+    }
+
+    /* Sub-nav Mode Switcher */
+    .view-mode-tabs {
+      background: var(--slate-900);
+      border-bottom: 1px solid var(--slate-800);
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.5rem 1.75rem;
+      overflow-x: auto;
+    }
+    .mode-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--slate-400);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab-btn:hover {
+      color: var(--slate-200);
+      background: var(--slate-800);
+    }
+    .mode-tab-btn.active {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--emerald-500);
+      color: var(--emerald-400);
+    }
+
+    /* Main Viewport Container */
+    .main-viewport {
+      flex: 1;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 3rem 1.75rem;
+    }
+
+    /* Views */
+    .stage-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .stage-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3-Column Grid for Customizer */
+    .customizer-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr 380px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 1380px) {
+      .customizer-grid { grid-template-columns: 340px 1fr; }
+      .side-summary-pane { grid-column: span 2; }
+    }
+    @media (max-width: 980px) {
+      .customizer-grid { grid-template-columns: 1fr; }
+      .side-summary-pane { grid-column: span 1; }
+    }
+
+    .panel-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--slate-800);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      padding: 1.25rem;
+    }
+    .panel-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--slate-800);
+    }
+
+    /* Room Cards inside Room Manager */
+    .room-tweak-card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    .room-tweak-card.selected {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+    }
+    .room-tweak-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+    .room-dim-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--slate-400);
+    }
+    .stepper-btn {
+      background: var(--slate-800);
+      border: 1px solid var(--slate-700);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .stepper-btn:hover {
+      background: var(--slate-700);
+    }
+
+    /* Interactive 3D Perspective Box */
+    .perspective-canvas-wrap {
+      background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #060a14 80%);
+      border: 1px solid var(--slate-800);
+      border-radius: 20px;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .sun-light-controller {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--slate-700);
+      border-radius: 10px;
+      padding: 0.35rem 0.5rem;
+    }
+    .sun-btn {
+      background: transparent;
+      border: none;
+      color: var(--slate-400);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .sun-btn.active {
+      background: var(--amber-400);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* 3D Isometric / Perspective House SVG Styling */
+    .house-3d-model {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.7));
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Engineering Overlays Section */
+    .mep-tab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .mep-card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mep-card:hover, .mep-card.active {
+      border-color: var(--emerald-500);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Contractor Tender Checklist */
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    .checklist-table th {
+      text-align: left;
+      padding: 0.75rem 0.5rem;
+      color: var(--slate-400);
+      border-bottom: 1px solid var(--slate-800);
+    }
+    .checklist-table td {
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      color: var(--slate-200);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+    }
+    .status-verified {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--emerald-500);
+      color: var(--emerald-400);
+    }
+    .status-alert {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--accent-500);
+      color: var(--accent-400);
+    }
+
+    /* Print styles */
+    @media print {
+      body { background: white !important; color: black !important; }
+      .top-header, .view-mode-tabs, .btn, .stepper-btn, .sun-light-controller { display: none !important; }
+      .main-viewport { padding: 0 !important; }
+      .stage-section { display: block !important; margin-bottom: 2rem !important; }
+      .panel-card { background: white !important; border: 1px solid #ccc !important; color: black !important; box-shadow: none !important; }
+      text { fill: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <div class="stage-badge">STAGE 3</div>
+      <div class="brand-title">
+        <span>DreamHome AI</span>
+        <span style="font-size: 0.8125rem; font-weight: normal; color: var(--slate-400);">Customizer, 3D Elevation & Hand-Off Suite</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="stage_2_architecture_engine.html" class="btn btn-secondary">
+        <span>&larr; Stage 2 Studio</span>
+      </a>
+      <a href="stage_1_wireframe_prototype.html" class="btn btn-secondary">
+        <span>Stage 1 Wireframes</span>
+      </a>
+      <button class="btn btn-accent" onclick="window.print()">
+        <span>📄 Export Tender Dossier</span>
+      </button>
+      <a href="stage_4_master_studio_and_walkthrough.html" class="btn btn-primary" style="background: linear-gradient(135deg, #f59e0b, #ec4899); font-weight: 700;">
+        <span>🚀 Launch Stage 4 &rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- View Mode Switcher -->
+  <nav class="view-mode-tabs">
+    <button class="mode-tab-btn active" onclick="switchStageMode('mode-customizer')">
+      🎛️ 1. Dynamic Room Sizer & Customizer
+    </button>
+    <button class="mode-tab-btn" onclick="switchStageMode('mode-3d')">
+      🏡 2. Interactive 3D Elevation & Sun Shadows
+    </button>
+    <button class="mode-tab-btn" onclick="switchStageMode('mode-mep')">
+      ⚡ 3. MEP (Plumbing, Electrical & Column Grid)
+    </button>
+    <button class="mode-tab-btn" onclick="switchStageMode('mode-tender')">
+      📋 4. Contractor Tender & NBC Compliance
+    </button>
+  </nav>
+
+  <!-- Main Multi-Mode Workspace -->
+  <main class="main-viewport">
+
+    <!-- MODE 1: DYNAMIC ROOM SIZER & CUSTOMIZER -->
+    <section id="mode-customizer" class="stage-section active">
+      <div class="customizer-grid">
+
+        <!-- Left Column: Room Inventory & Sizing Sliders -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📐</span>
+            <span>Room Dimensions & Ratio Controls</span>
+          </div>
+
+          <!-- Living Hall -->
+          <div class="room-tweak-card selected" id="cardLiving">
+            <div class="room-tweak-header">
+              <span>🛋️ Living & Dining Hall</span>
+              <span style="color: var(--sky-400);" id="lblLivArea">263 sq ft</span>
+            </div>
+            <div class="room-dim-stepper">
+              <span>Width: <strong id="lblLivW">17 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('living', 'w', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('living', 'w', 1)">+</button>
+              </div>
+              <span>Depth: <strong id="lblLivD">15.5 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('living', 'd', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('living', 'd', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master Bedroom -->
+          <div class="room-tweak-card" id="cardMaster">
+            <div class="room-tweak-header">
+              <span>👑 Master Bedroom</span>
+              <span style="color: var(--primary-400);" id="lblMasterArea">232 sq ft</span>
+            </div>
+            <div class="room-dim-stepper">
+              <span>Width: <strong id="lblMasterW">14.5 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('master', 'w', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('master', 'w', 1)">+</button>
+              </div>
+              <span>Depth: <strong id="lblMasterD">16 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('master', 'd', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('master', 'd', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kitchen -->
+          <div class="room-tweak-card" id="cardKitchen">
+            <div class="room-tweak-header">
+              <span>🍳 Kitchen (Agni SE)</span>
+              <span style="color: var(--accent-400);" id="lblKitchArea">126 sq ft</span>
+            </div>
+            <div class="room-dim-stepper">
+              <span>Width: <strong id="lblKitchW">10.5 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('kitchen', 'w', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('kitchen', 'w', 1)">+</button>
+              </div>
+              <span>Depth: <strong id="lblKitchD">12 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('kitchen', 'd', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('kitchen', 'd', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bedroom 2 (Parents / Ground) -->
+          <div class="room-tweak-card" id="cardBed2">
+            <div class="room-tweak-header">
+              <span>🛏️ Parents Bedroom (G)</span>
+              <span style="color: var(--primary-400);" id="lblBed2Area">168 sq ft</span>
+            </div>
+            <div class="room-dim-stepper">
+              <span>Width: <strong id="lblBed2W">12 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('bed2', 'w', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('bed2', 'w', 1)">+</button>
+              </div>
+              <span>Depth: <strong id="lblBed2D">14 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('bed2', 'd', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('bed2', 'd', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Car Porch -->
+          <div class="room-tweak-card" id="cardPorch">
+            <div class="room-tweak-header">
+              <span>🚗 Car Porch Driveway</span>
+              <span style="color: var(--slate-300);" id="lblPorchArea">150 sq ft</span>
+            </div>
+            <div class="room-dim-stepper">
+              <span>Width: <strong id="lblPorchW">10 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('porch', 'w', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('porch', 'w', 1)">+</button>
+              </div>
+              <span>Depth: <strong id="lblPorchD">15 ft</strong></span>
+              <div style="display: flex; gap: 4px;">
+                <button class="stepper-btn" onclick="adjustRoom('porch', 'd', -1)">-</button>
+                <button class="stepper-btn" onclick="adjustRoom('porch', 'd', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; text-align: center;">
+            <button class="btn btn-secondary" style="width: 100%; font-size: 0.75rem;" onclick="resetCustomizer()">
+              ↺ Re-balance to Standard Proportion
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Column: Live Responsive CAD Canvas with Dynamic Sizing -->
+        <div class="panel-card" style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center;">
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div style="font-weight: 700; font-size: 0.9375rem; color: white;">
+              <span>Ground Floor Plan — Dynamic Customizer View</span>
+            </div>
+            <div style="font-size: 0.75rem; font-family: 'JetBrains Mono'; color: var(--emerald-400);">
+              CARPET USABILITY: 92.4% (EXCELLENT)
+            </div>
+          </div>
+
+          <!-- Customizer Interactive SVG -->
+          <svg id="customSvg" viewBox="0 0 600 440" style="width: 100%; max-width: 580px; height: auto; filter: drop-shadow(0 10px 25px rgba(0,0,0,0.5));">
+            <rect width="600" height="440" fill="#060a14" rx="8" />
+            <!-- Grid Lines -->
+            <defs>
+              <pattern id="custGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#162238" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="440" fill="url(#custGrid)" rx="8" />
+
+            <!-- Boundary & Plinth -->
+            <rect x="30" y="30" width="540" height="380" fill="none" stroke="#475569" stroke-dasharray="6,4" stroke-width="1.5" />
+            <rect id="svgPlinth" x="70" y="70" width="460" height="300" fill="#111928" stroke="#6366f1" stroke-width="4" rx="4" />
+
+            <!-- Dynamic Room Rectangles -->
+            <!-- Parking Porch -->
+            <rect id="rectPorch" x="70" y="70" width="170" height="140" fill="rgba(100, 116, 139, 0.2)" stroke="#64748b" stroke-width="2" />
+            <text id="txtPorch" x="155" y="145" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">CAR PORCH (10×15)</text>
+
+            <!-- Living Room -->
+            <rect id="rectLiving" x="240" y="70" width="290" height="150" fill="rgba(56, 189, 248, 0.2)" stroke="#0284c7" stroke-width="2" />
+            <text id="txtLiving" x="385" y="150" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">LIVING & DINING (17×15.5)</text>
+
+            <!-- Ground Bedroom -->
+            <rect id="rectBed2" x="70" y="210" width="220" height="160" fill="rgba(167, 139, 250, 0.2)" stroke="#7c3aed" stroke-width="2" />
+            <text id="txtBed2" x="180" y="295" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">PARENTS BED (12×14)</text>
+
+            <!-- Kitchen -->
+            <rect id="rectKitch" x="370" y="220" width="160" height="150" fill="rgba(245, 158, 11, 0.2)" stroke="#d97706" stroke-width="2" />
+            <text id="txtKitch" x="450" y="300" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">KITCHEN (10.5×12)</text>
+
+            <!-- Central Core (Pooja + Bath) -->
+            <rect x="290" y="220" width="80" height="75" fill="rgba(249, 115, 22, 0.25)" stroke="#ea580c" stroke-width="1.5" />
+            <text x="330" y="260" fill="#ffedd5" font-size="9" font-weight="700" text-anchor="middle">🪔 POOJA</text>
+
+            <rect x="290" y="295" width="80" height="75" fill="rgba(6, 182, 212, 0.25)" stroke="#0891b2" stroke-width="1.5" />
+            <text x="330" y="340" fill="#cffafe" font-size="9" font-weight="700" text-anchor="middle">🚿 BATH</text>
+          </svg>
+
+          <!-- Interactive Tip -->
+          <div style="font-size: 0.75rem; color: var(--slate-400); margin-top: 1rem; text-align: center;">
+            💡 Use the stepper buttons on the left to expand or contract rooms. The engine keeps the outer boundary locked and re-allocates walls in real time.
+          </div>
+        </div>
+
+        <!-- Right Column: Real-time NBC Usability Audit -->
+        <div class="panel-card side-summary-pane">
+          <div class="panel-title">
+            <span>🛡️</span>
+            <span>NBC Usability & Light Audit</span>
+          </div>
+
+          <div style="background: var(--slate-900); padding: 1rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid var(--slate-800);">
+            <div style="font-size: 0.75rem; color: var(--slate-400); margin-bottom: 0.35rem;">National Building Code (NBC) Compliance</div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: var(--emerald-400);">100% Passed (All Rooms)</div>
+            <p style="font-size: 0.75rem; color: var(--slate-300); margin-top: 0.35rem;">
+              Every habitable room exceeds the 100 sq ft NBC requirement with minimum 9.5 ft clear width.
+            </p>
+          </div>
+
+          <div style="font-size: 0.8125rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--slate-800);">
+              <span style="color: var(--slate-400);">Natural Glazing Ratio:</span>
+              <strong style="color: white;">18.4% (Target: &gt;12.5%)</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--slate-800);">
+              <span style="color: var(--slate-400);">Cross-Ventilation Pass:</span>
+              <strong style="color: var(--emerald-400);">Dual East-West Draft</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--slate-800);">
+              <span style="color: var(--slate-400);">Internal Wall Thickness:</span>
+              <strong style="color: white;">4.5″ AAC Blockwork</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--slate-800);">
+              <span style="color: var(--slate-400);">Plinth Beam Height:</span>
+              <strong style="color: white;">+2.5 ft above Road Level</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; background: rgba(99, 102, 241, 0.1); border: 1px solid var(--primary-500); border-radius: 10px; padding: 0.85rem; font-size: 0.75rem; color: var(--primary-100);">
+            <strong>✨ Architect Note:</strong> Current proportions maximize foyer elegance without sacrificing bedroom wardrobe recesses.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODE 2: INTERACTIVE 3D ELEVATION & SUN SHADOWS -->
+    <section id="mode-3d" class="stage-section">
+      <div class="perspective-canvas-wrap">
+
+        <!-- Sun Time Controller -->
+        <div class="sun-light-controller">
+          <button class="sun-btn active" onclick="setSunTime('morning')">🌅 Morning 9 AM</button>
+          <button class="sun-btn" onclick="setSunTime('noon')">☀️ Noon 12 PM</button>
+          <button class="sun-btn" onclick="setSunTime('evening')">🌄 Evening 5 PM</button>
+        </div>
+
+        <!-- 3D Perspective Graphic -->
+        <svg id="svg3dHouse" class="house-3d-model" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sky / Ground Horizon -->
+          <defs>
+            <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#060a14" />
+            </linearGradient>
+            <linearGradient id="wallFaceLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+            <linearGradient id="woodTexture" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+          </defs>
+
+          <!-- Ground Floor Pavement & Driveway -->
+          <polygon points="100,320 500,320 560,390 40,390" fill="url(#groundGrad)" stroke="#334155" stroke-width="1.5" />
+          
+          <!-- Entrance Compound Gate (Left) -->
+          <line x1="80" y1="310" x2="80" y2="380" stroke="#64748b" stroke-width="3" />
+          <line x1="80" y1="340" x2="220" y2="340" stroke="#475569" stroke-width="2" stroke-dasharray="4,4" />
+
+          <!-- Ground Floor Mass -->
+          <!-- Front Façade (Left Porch) -->
+          <polygon points="120,220 280,220 280,330 120,330" fill="#1e293b" stroke="#475569" stroke-width="2" />
+          <!-- Car Silhouette inside porch -->
+          <rect x="145" y="270" width="110" height="50" rx="6" fill="#090d16" stroke="#475569" stroke-width="1.2" />
+          <circle cx="165" cy="320" r="8" fill="#334155" />
+          <circle cx="235" cy="320" r="8" fill="#334155" />
+
+          <!-- Main Entrance Door (Right) with Teak Wood Panelling -->
+          <polygon points="280,200 480,200 480,330 280,330" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+          <rect x="310" y="240" width="45" height="90" fill="url(#woodTexture)" stroke="#f59e0b" stroke-width="1.5" rx="2" />
+          <circle cx="350" cy="285" r="2.5" fill="#fbbf24" />
+
+          <!-- Living Room Corner Window -->
+          <rect x="380" y="240" width="80" height="60" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="1.5" />
+          <line x1="420" y1="240" x2="420" y2="300" stroke="#38bdf8" stroke-width="1" />
+
+          <!-- First Floor Cantilevered Massing -->
+          <polygon points="110,90 490,90 490,205 110,205" fill="#1e293b" stroke="#6366f1" stroke-width="2.5" />
+
+          <!-- Cantilevered Glass Balcony Deck (Left First Floor) -->
+          <polygon points="120,130 280,130 280,200 120,200" fill="rgba(34, 197, 94, 0.15)" stroke="#22c55e" stroke-width="1.5" />
+          <!-- Glass Railing -->
+          <rect x="120" y="160" width="160" height="40" fill="rgba(147, 197, 253, 0.2)" stroke="#93c5fd" stroke-width="1.5" />
+
+          <!-- Master Bedroom Fluted Wooden Louvers (Right First Floor) -->
+          <rect x="310" y="110" width="150" height="85" fill="#0f172a" stroke="#d97706" stroke-width="1.5" />
+          <!-- Louvers -->
+          <line x1="335" y1="110" x2="335" y2="195" stroke="#f59e0b" stroke-width="1.5" />
+          <line x1="360" y1="110" x2="360" y2="195" stroke="#f59e0b" stroke-width="1.5" />
+          <line x1="385" y1="110" x2="385" y2="195" stroke="#f59e0b" stroke-width="1.5" />
+          <line x1="410" y1="110" x2="410" y2="195" stroke="#f59e0b" stroke-width="1.5" />
+          <line x1="435" y1="110" x2="435" y2="195" stroke="#f59e0b" stroke-width="1.5" />
+
+          <!-- Rooftop Parapet & Pergola -->
+          <polygon points="110,75 490,75 490,90 110,90" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <!-- Pergola Beams -->
+          <line x1="150" y1="50" x2="270" y2="50" stroke="#f59e0b" stroke-width="3" />
+          <line x1="170" y1="40" x2="170" y2="75" stroke="#f59e0b" stroke-width="2" />
+          <line x1="210" y1="40" x2="210" y2="75" stroke="#f59e0b" stroke-width="2" />
+          <line x1="250" y1="40" x2="250" y2="75" stroke="#f59e0b" stroke-width="2" />
+
+          <!-- Solar Photovoltaic Panels (Right Roof) -->
+          <polygon points="340,55 450,55 470,75 360,75" fill="#1e1b4b" stroke="#38bdf8" stroke-width="1.5" />
+          <line x1="395" y1="55" x2="415" y2="75" stroke="#38bdf8" stroke-width="1" />
+
+          <!-- Sun Shadow Element -->
+          <ellipse id="shadowGround" cx="300" cy="370" rx="220" ry="20" fill="black" fill-opacity="0.45" />
+
+          <text x="300" y="410" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="'JetBrains Mono'">CONTEMPORARY METRO ELEVATION (EAST SUNSET ANGLE)</text>
+        </svg>
+
+        <div style="font-size: 0.8125rem; color: var(--slate-300); margin-top: 1rem; text-align: center; max-width: 650px;">
+          Architectural elevation featuring double-height entrance volume, teak wood fluted accents, thermal-break double glazed windows, and integrated rooftop solar PV pergola.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODE 3: MEP (PLUMBING, ELECTRICAL & COLUMN GRID) -->
+    <section id="mode-mep" class="stage-section">
+      <div class="mep-tab-grid">
+        <div class="mep-card active" onclick="setMepMode('column')">
+          <div style="font-weight: 700; font-size: 0.9375rem; color: var(--emerald-400); margin-bottom: 0.35rem;">
+            🏛️ 1. RCC Column & Footing Grid
+          </div>
+          <div style="font-size: 0.75rem; color: var(--slate-300);">
+            9-Column grid sizing, 4′×4′ isolated trapezoidal footings, M25 concrete grade.
+          </div>
+        </div>
+
+        <div class="mep-card" onclick="setMepMode('plumbing')">
+          <div style="font-weight: 700; font-size: 0.9375rem; color: var(--sky-400); margin-bottom: 0.35rem;">
+            🚿 2. Plumbing & Sump Schematics
+          </div>
+          <div style="font-size: 0.75rem; color: var(--slate-300);">
+            Dual-pipe wastewater stack, 4,000L NW rainwater sump, 2,000L PVC insulated OHT.
+          </div>
+        </div>
+
+        <div class="mep-card" onclick="setMepMode('electrical')">
+          <div style="font-weight: 700; font-size: 0.9375rem; color: var(--amber-400); margin-bottom: 0.35rem;">
+            ⚡ 3. Electrical & Smart Home Points
+          </div>
+          <div style="font-size: 0.75rem; color: var(--slate-300);">
+            3-Phase main DB, 15A AC/EV points, Cat6 gigabit conduit, inverter battery room.
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic Viewer Box -->
+      <div class="panel-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h3 style="font-size: 1rem; font-weight: 700; color: white;" id="mepTitle">Structural Column Placement & Load Schedule</h3>
+          <span style="font-size: 0.75rem; font-family: 'JetBrains Mono'; color: var(--emerald-400);">Fe550D TMT Reinforcement</span>
+        </div>
+
+        <div style="background: #060a14; border: 1px solid var(--slate-800); border-radius: 12px; padding: 2rem; display: flex; justify-content: center;">
+          <svg viewBox="0 0 540 320" style="width: 100%; max-width: 520px; height: auto;">
+            <!-- Outer Wall Grid -->
+            <rect x="40" y="40" width="460" height="240" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4,4" />
+
+            <!-- 9 Columns (Red squares) -->
+            <!-- Top Row -->
+            <rect x="35" y="35" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="42" y="25" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C1 (9×12)</text>
+
+            <rect x="263" y="35" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="270" y="25" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C2 (9×15)</text>
+
+            <rect x="491" y="35" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="498" y="25" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C3 (9×12)</text>
+
+            <!-- Mid Row -->
+            <rect x="35" y="153" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="18" y="163" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C4</text>
+
+            <rect x="263" y="153" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="270" y="183" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C5 (9×15 Heavy)</text>
+
+            <rect x="491" y="153" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="518" y="163" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C6</text>
+
+            <!-- Bottom Row -->
+            <rect x="35" y="271" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="42" y="300" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C7</text>
+
+            <rect x="263" y="271" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="270" y="300" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C8</text>
+
+            <rect x="491" y="271" width="14" height="14" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="498" y="300" fill="#f87171" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">C9</text>
+
+            <!-- Tie Beams -->
+            <line x1="42" y1="42" x2="498" y2="42" stroke="#4f46e5" stroke-width="2" />
+            <line x1="42" y1="160" x2="498" y2="160" stroke="#4f46e5" stroke-width="2" />
+            <line x1="42" y1="278" x2="498" y2="278" stroke="#4f46e5" stroke-width="2" />
+
+            <line x1="42" y1="42" x2="42" y2="278" stroke="#4f46e5" stroke-width="2" />
+            <line x1="270" y1="42" x2="270" y2="278" stroke="#4f46e5" stroke-width="2" />
+            <line x1="498" y1="42" x2="498" y2="278" stroke="#4f46e5" stroke-width="2" />
+
+            <!-- Dimension Spans -->
+            <text x="156" y="55" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">SPAN: 15′-0″</text>
+            <text x="384" y="55" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="'JetBrains Mono'">SPAN: 15′-0″</text>
+          </svg>
+        </div>
+
+        <div style="margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; font-size: 0.8125rem;">
+          <div style="background: var(--slate-900); padding: 0.75rem; border-radius: 8px;">
+            <div style="color: var(--slate-400); font-size: 0.75rem;">Main Bars</div>
+            <strong style="color: white;">6 × 16mm Fe550D Bars</strong>
+          </div>
+          <div style="background: var(--slate-900); padding: 0.75rem; border-radius: 8px;">
+            <div style="color: var(--slate-400); font-size: 0.75rem;">Stirrups / Ties</div>
+            <strong style="color: white;">8mm @ 150mm c/c</strong>
+          </div>
+          <div style="background: var(--slate-900); padding: 0.75rem; border-radius: 8px;">
+            <div style="color: var(--slate-400); font-size: 0.75rem;">Concrete Grade</div>
+            <strong style="color: var(--emerald-400);">M25 (1:1:2 Design Mix)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 4: CONTRACTOR TENDER & NBC COMPLIANCE -->
+    <section id="mode-tender" class="stage-section">
+      <div class="panel-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: white;">Contractor Negotiation & Tender Dossier</h3>
+            <p style="font-size: 0.75rem; color: var(--slate-400);">
+              Use this verified rate breakdown and clauses to negotiate with civil contractors.
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Exporting complete Structural Drawing Package (PDF)...')">
+            <span>📥 Download Tender Package</span>
+          </button>
+        </div>
+
+        <table class="checklist-table">
+          <thead>
+            <tr>
+              <th>Work Item / Stage</th>
+              <th>Material Specification</th>
+              <th>Market Rate Range (Metro)</th>
+              <th>Contractor Red-Flag Check</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Foundation & Footings</strong></td>
+              <td>Isolated Trapezoidal Footing, M25 Concrete</td>
+              <td>₹280 – ₹320 per cu ft</td>
+              <td>Ensure 10-gauge binding wire & anti-termite treatment</td>
+              <td><span class="status-pill status-verified">✓ Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. RCC Frame (Slab & Beams)</strong></td>
+              <td>Tata Tiscon / JSW Fe550D + Ultratech Cement</td>
+              <td>₹480 – ₹530 per sq ft</td>
+              <td>Ensure minimum 21 days water curing for slabs</td>
+              <td><span class="status-pill status-verified">✓ Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Masonry & Walls</strong></td>
+              <td>6″ Solid Concrete Blocks with M-Sand mortar</td>
+              <td>₹85 – ₹95 per sq ft</td>
+              <td>Ensure chicken mesh over beam-wall joints to prevent cracks</td>
+              <td><span class="status-pill status-verified">✓ Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Plumbing Lines & Sump</strong></td>
+              <td>Astral CPVC / Supreme PVC + 4,000L RCC Sump</td>
+              <td>₹160 – ₹190 per sq ft</td>
+              <td>Hydrostatic pressure test at 7 bar before plastering</td>
+              <td><span class="status-pill status-alert">⚠️ Mandate Test</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Flooring & Tiling</strong></td>
+              <td>4′×2′ Glazed Vitrified Tiles (Kajaria / Somany)</td>
+              <td>₹120 – ₹160 per sq ft</td>
+              <td>Epoxy grouting in all wet bathroom areas</td>
+              <td><span class="status-pill status-verified">✓ Verified</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 5 Essential Contractor Safeguard Clauses -->
+        <div style="margin-top: 1.5rem; background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: 12px; padding: 1.25rem;">
+          <h4 style="font-size: 0.875rem; font-weight: 700; color: var(--accent-400); margin-bottom: 0.5rem;">
+            🛡️ 5 Mandatory Safeguard Clauses to Insert in Contractor Agreement:
+          </h4>
+          <ol style="font-size: 0.8125rem; color: var(--slate-300); line-height: 1.7; padding-left: 1.2rem;">
+            <li><strong>Stage-Linked Payments Only:</strong> Never advance more than 10% upfront. Tie all disbursements to verified milestone completion.</li>
+            <li><strong>Retention Money (5%):</strong> Hold 5% of the total contract value for 6 months after handover as a defect liability period warranty.</li>
+            <li><strong>Steel & Cement Brand Lock:</strong> Specifically name the brands (e.g. Tata Tiscon, Ultratech) with prohibition of substitutions without written consent.</li>
+            <li><strong>Delay Penalty:</strong> Impose a ₹1,000/day delay penalty if construction exceeds the agreed deadline by more than 30 days without force majeure.</li>
+            <li><strong>Waterproofing Warranty:</strong> Require a written 10-year joint guarantee for roof terrace and sunken bathroom waterproofing.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Room dimensions state for customizer
+    const roomState = {
+      living: { w: 17, d: 15.5 },
+      master: { w: 14.5, d: 16 },
+      kitchen: { w: 10.5, d: 12 },
+      bed2: { w: 12, d: 14 },
+      porch: { w: 10, d: 15 }
+    };
+
+    function switchStageMode(modeId) {
+      document.querySelectorAll('.stage-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      const target = document.getElementById(modeId);
+      if (target) target.classList.add('active');
+
+      const activeBtn = Array.from(document.querySelectorAll('.mode-tab-btn')).find(b => b.getAttribute('onclick').includes(modeId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function adjustRoom(roomKey, dimKey, delta) {
+      const room = roomState[roomKey];
+      if (!room) return;
+      room[dimKey] = Math.max(6, Math.min(25, room[dimKey] + delta * 0.5));
+
+      // Update labels
+      if (roomKey === 'living') {
+        document.getElementById('lblLivW').textContent = room.w + ' ft';
+        document.getElementById('lblLivD').textContent = room.d + ' ft';
+        document.getElementById('lblLivArea').textContent = Math.round(room.w * room.d) + ' sq ft';
+        document.getElementById('txtLiving').textContent = `LIVING & DINING (${room.w}×${room.d})`;
+      } else if (roomKey === 'master') {
+        document.getElementById('lblMasterW').textContent = room.w + ' ft';
+        document.getElementById('lblMasterD').textContent = room.d + ' ft';
+        document.getElementById('lblMasterArea').textContent = Math.round(room.w * room.d) + ' sq ft';
+      } else if (roomKey === 'kitchen') {
+        document.getElementById('lblKitchW').textContent = room.w + ' ft';
+        document.getElementById('lblKitchD').textContent = room.d + ' ft';
+        document.getElementById('lblKitchArea').textContent = Math.round(room.w * room.d) + ' sq ft';
+        document.getElementById('txtKitch').textContent = `KITCHEN (${room.w}×${room.d})`;
+      } else if (roomKey === 'bed2') {
+        document.getElementById('lblBed2W').textContent = room.w + ' ft';
+        document.getElementById('lblBed2D').textContent = room.d + ' ft';
+        document.getElementById('lblBed2Area').textContent = Math.round(room.w * room.d) + ' sq ft';
+        document.getElementById('txtBed2').textContent = `PARENTS BED (${room.w}×${room.d})`;
+      } else if (roomKey === 'porch') {
+        document.getElementById('lblPorchW').textContent = room.w + ' ft';
+        document.getElementById('lblPorchD').textContent = room.d + ' ft';
+        document.getElementById('lblPorchArea').textContent = Math.round(room.w * room.d) + ' sq ft';
+        document.getElementById('txtPorch').textContent = `CAR PORCH (${room.w}×${room.d})`;
+      }
+    }
+
+    function resetCustomizer() {
+      roomState.living = { w: 17, d: 15.5 };
+      roomState.master = { w: 14.5, d: 16 };
+      roomState.kitchen = { w: 10.5, d: 12 };
+      roomState.bed2 = { w: 12, d: 14 };
+      roomState.porch = { w: 10, d: 15 };
+      ['living', 'master', 'kitchen', 'bed2', 'porch'].forEach(k => {
+        adjustRoom(k, 'w', 0);
+      });
+    }
+
+    function setSunTime(time) {
+      document.querySelectorAll('.sun-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(time));
+      });
+      const shadow = document.getElementById('shadowGround');
+      if (time === 'morning') {
+        shadow.setAttribute('cx', '360');
+        shadow.setAttribute('rx', '240');
+      } else if (time === 'noon') {
+        shadow.setAttribute('cx', '300');
+        shadow.setAttribute('rx', '180');
+      } else {
+        shadow.setAttribute('cx', '240');
+        shadow.setAttribute('rx', '250');
+      }
+    }
+
+    function setMepMode(mode) {
+      document.querySelectorAll('.mep-card').forEach(c => {
+        c.classList.toggle('active', c.getAttribute('onclick').includes(mode));
+      });
+      const title = document.getElementById('mepTitle');
+      if (mode === 'column') {
+        title.textContent = 'Structural Column Placement & Load Schedule (Fe550D)';
+      } else if (mode === 'plumbing') {
+        title.textContent = 'Plumbing Stack, SWP Lines & 4,000L Rainwater Sump Circuit';
+      } else {
+        title.textContent = '3-Phase Electrical Distribution, Inverter Circuit & 15A EV Point';
+      }
+    }
+  </script>
+</body>
+</html>
